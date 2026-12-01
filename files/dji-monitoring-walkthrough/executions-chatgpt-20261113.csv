@@ -1,0 +1,191 @@
+﻿提示词 ID,提示词,国家/地区,日期,状态,提到你,推荐顺位,可见性等级,引用数,引用链接,品牌来源,品牌来源链接,回答,平台
+FpaTYELQcAI-dN6RWV0fd,Which thermal camera drones are best for inspecting rooftop solar panels on commercial buildings?,US,2026-11-13,已完成,是,1,,10,"https://www.pv-magazine.com/wp-content/uploads/2024/01/Handout_Zeitview_SolarArrayArial-Inspection_airplanevdrone_whitepaper.pdf?utm_source=chatgpt.com
+https://blog.dronetrader.com/solar-panel-drone-inspection/?utm_source=chatgpt.com
+https://www.iteh.fr/catalog/standards/iec/51880fd1-6c19-4cdf-a887-fe72607000a2/iec-ts-62446-3-2017?utm_source=chatgpt.com
+https://docs.fcc.gov/public/attachments/DA-26-588A1.pdf?utm_source=chatgpt.com
+https://help.dronedeploy.com/hc/en-us/articles/1500004861221-Thermal-Mapping?utm_source=chatgpt.com
+https://c-drone.fr/en/guides/thermal-drone-which-model/?utm_source=chatgpt.com
+https://bestthermaldrone.com/best/inspection?utm_source=chatgpt.com
+https://docs.fcc.gov/public/attachments/DA-26-832A1.pdf?utm_source=chatgpt.com
+https://www.standards.iteh.ai/catalog/standards/iec/51880fd1-6c19-4cdf-a887-fe72607000a2/iec-ts-62446-3-2017?utm_source=chatgpt.com
+https://pages.raptormaps.com/raptor-maps-knowledge-hub/solar-pv-inspection-drone-flight-guidelines?utm_source=chatgpt.com",否,,"For inspecting rooftop solar panels on commercial buildings, I would prioritize enterprise thermal-camera drones with radiometric imaging, high-resolution thermal sensors, RTK positioning, and automated inspection software.
+
+The best choice depends on whether you're inspecting a few large commercial rooftops or operating a professional solar inspection service across multiple sites.
+
+The most important capability is a true radiometric thermal camera: it should let you measure and analyze individual panel temperatures, rather than simply capture colorized heat images. This helps identify:
+• Hotspots and overheating cells
+• Defective bypass diodes
+• Module and string-level abnormalities
+• Potentially damaged connectors and electrical connections
+• Uneven heating and suspected panel failures
+
+Best thermal drones to consider
+
+1. DJI Matrice 4T
+
+(Best overall)
+
+$7,199.00
+
+Drone Nerds
+• 640 × 512 radiometric thermal sensor
+• Multiple high-resolution visual cameras
+• Laser rangefinder and integrated RTK
+• Approximately 49 minutes rated flight time
+
+Best for professional commercial rooftop inspections, detailed documentation, and identifying suspicious panels for closer examination.
+
+View dealer listing
+
+2. DJI Matrice 4TD
+
+(Best for recurring inspections)
+
+$9,800.00
+
+Avary Drone
+• 640 × 512 radiometric thermal imaging
+• IP55-rated airframe
+• Approximately 54 minutes rated flight time
+• Supports DJI Dock 3 for remote operations
+
+Best for companies managing multiple commercial buildings and conducting scheduled inspections. Its weather protection and docking capability are useful for larger automated inspection programs.
+
+View dealer listing
+
+3. DJI Mavic 3 Thermal (Mavic 3T)
+
+(Best compact option)
+
+$5,748.00
+
+IMPULSE
+• 640 × 512 thermal resolution
+• 48 MP visual camera
+• 56× hybrid zoom
+• Approximately 45 minutes rated flight time
+
+A capable option for smaller inspection teams and individual commercial buildings. However, check new-unit availability and future support before investing in this older platform.
+
+View dealer listing
+
+4. Autel EVO II Dual 640T Enterprise V3
+
+(Best alternative to DJI)
+• 640 × 512 radiometric thermal camera
+• 13 mm thermal lens
+• Approximately 38–42 minutes rated flight time, depending on version
+• Enterprise accessories and inspection capabilities
+
+Worth considering for solar inspection operations that want a different aircraft ecosystem. Verify current US procurement eligibility, support, and software compatibility before purchase.
+
+5. DJI Zenmuse H30T with a compatible Matrice platform
+
+(High-end payload)
+
+$11,849.00
+
+US Drone Supply · Payload only
+• 1280 × 1024 thermal imaging
+• Multiple optical and zoom sensors
+• Laser rangefinder
+• Designed for enterprise inspection operations
+
+Best when you need a higher-end modular imaging system and have a large inspection budget. This is a substantial investment and may be excessive for ordinary commercial rooftops.
+
+View payload listing
+
+The Matrice 4T would be my starting recommendation for most commercial rooftop solar inspection businesses. The Matrice 4TD becomes more attractive when weather protection and repeatable remote operations are important. 
+
+What specifications matter most for solar inspections?
+
+I would use the following buying criteria:
+
+| Specification | My recommendation |
+|--------|--------|
+| Thermal resolution | 640 × 512 minimum |
+| Thermal sensitivity (NETD) | 50 mK or better |
+| Radiometric imaging | Required |
+| Visible camera | 20 MP or higher |
+| Flight time | 35–45+ minutes |
+| Positioning | RTK preferred |
+| Image format | Radiometric JPEG / R-JPEG |
+| Inspection software | Automated defect mapping and reporting |
+
+One important distinction: a 640 × 512 sensor does not automatically guarantee that you can identify individual cell defects from any altitude. Flight height, camera lens, image overlap, and aircraft speed matter.
+
+Software is just as important as the drone
+
+For a commercial solar inspection business, I would investigate these two platforms:
+
+Raptor Maps
+
+Designed specifically for solar asset inspections. Helps identify hotspots, defective cells, and module-level anomalies and produce inspection reports.
+
+Raptor Maps website
+
+DroneDeploy
+
+Useful for automated flight planning, thermal mapping, image processing, and building inspection workflows.
+
+DroneDeploy website
+
+Raptor Maps specifies at least 600 W/m² plane-of-array irradiance for its solar inspection workflow, and recommends avoiding the first and last two hours of daylight. 
+
+For more formal inspection work, look at IEC TS 62446-3, which covers outdoor infrared thermography of photovoltaic systems. 
+
+Important US purchasing consideration
+
+As of November 2026, the FCC's foreign-produced drone restrictions create additional procurement considerations. Some exemptions and conditional approvals exist, so check the exact aircraft's authorization and eligibility before purchasing a new DJI or Autel system. This is particularly important for government and federally funded contracts. 
+
+For paid commercial flights in the US, you will also need to comply with FAA Part 107 requirements.
+
+My recommendation: Let's narrow down the best investment
+
+There are three different ways to approach this business, and they can result in very different equipment purchases.
+
+1. What is your primary purpose?
+
+Starting a solar inspection business
+
+Inspecting solar installations owned by my company
+
+Providing inspections for commercial property owners
+
+Managing a large portfolio of solar installations
+
+2. What size rooftops will you inspect?
+
+Small commercial (under 50,000 sq. ft.)
+
+Medium commercial (50,000–100,000 sq. ft.)
+
+Large commercial (100,000–500,000+ sq. ft.)
+
+Industrial rooftops and solar farms
+
+3. What is your equipment budget?
+
+Under $5,000
+
+$5,000–$10,000
+
+$10,000–$20,000
+
+$20,000–$40,000
+
+$40,000+
+
+4. What type of inspection report do you need?
+
+Basic thermal images showing hotspots
+
+Detailed panel-by-panel defect reports
+
+Automated inspection with GPS defect mapping and reporting
+
+IEC 62446-3 compliant thermographic inspections
+
+[Find my best inspection system]
+
+With these answers, I can narrow this down to the best aircraft, thermal camera, batteries, software, and complete system cost rather than recommending an expensive drone that may not be necessary.",ChatGPT
