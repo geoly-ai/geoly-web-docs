@@ -114,6 +114,7 @@
                 "icon": "handshake",
                 "pages": [
                   "agencies/overview",
+                  "agencies/white-label",
                   "agencies/tracking-credits",
                   "agencies/manage-projects",
                   "agencies/pitch-projects",
@@ -313,6 +314,7 @@
                 "icon": "handshake",
                 "pages": [
                   "zh/agencies/overview",
+                  "zh/agencies/white-label",
                   "zh/agencies/tracking-credits",
                   "zh/agencies/manage-projects",
                   "zh/agencies/pitch-projects",
