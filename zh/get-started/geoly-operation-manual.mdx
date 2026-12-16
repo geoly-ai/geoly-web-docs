@@ -28,7 +28,7 @@ sidebarTitle: "完整手册"
 
 ## 新版工作区界面截图
 
-以下截图来自新版 GEOly 工作区（GEOly 内部品牌），用于快速定位菜单和理解页面结构。总览截图为英文界面，菜单对应关系是：Home → Overview（首页 → 总览）、Brand → Perception（品牌 → AI 评价）、Prompts → All prompts（提示词 → 全部提示词）、Sources → Citations（信源 → 引用来源）、Results → AI Answers / Fanouts（结果 → AI 回答 / AI 检索词）、My website → AI Traffic（我的网站 → AI 流量）、Agent analytics（Agent 分析）、Shopping（购物）。图中的品牌、数字、时间范围和平台筛选会随账号及采集结果变化；实际使用时，以当前工作区显示的数据为准。
+以下截图来自新版 GEOly 工作区（GEOly 内部品牌），用于快速定位菜单和理解页面结构。总览截图为英文界面，菜单对应关系是：Home → Overview（首页 → 总览）、Brand → Perception（品牌 → AI 评价）、Prompts → All prompts（提示词 → 全部提示词）、Sources → Citations（信源 → 引用来源）、Results → AI Answers / Fanouts（结果 → AI 回答 / AI 检索词）、My website → AI referrals / AI crawlers（我的网站 → AI 来访 / AI 爬虫）、Agent analytics（Agent 分析）、Shopping（购物）。图中的品牌、数字、时间范围和平台筛选会随账号及采集结果变化；实际使用时，以当前工作区显示的数据为准。
 
 **工作台：总览**
 
@@ -103,7 +103,7 @@ GEOly 会定期拿这些 Prompt 去问不同 AI 平台，然后记录 AI 的回�
 | 提示词 | 全部提示词 | 查看和管理正在监控的问题 |
 | 信源 | 引用来源 | 查看 AI 引用的域名和页面 |
 | 结果 | AI 回答、AI 检索词 | 阅读原始回答，并分析用户实际搜索的问题 |
-| 我的网站 | AI 流量 | 结合网站流量查看 AI 带来的访问 |
+| 我的网站 | AI 来访、AI 爬虫、Search Console | 查看 AI 带来的访问、AI 爬虫的抓取和 Google 搜索表现 |
 | Agent 分析 | Agent 就绪度检测、GEO 诊断、AI 网站探索 | 检查网站是否适合 AI 理解，并生成诊断和优化方向 |
 | 行动 | 行动 | 查看系统整理的优化建议和待办，并进入具体执行项 |
 | 购物 | AI 商品 | 查看 AI 购物场景中的商品表现 |
@@ -164,10 +164,10 @@ Citation Rate 是 AI 回答中引用品牌自有 URL 的比例。
 
 **如何操作**
 
-1. 在页面顶部选择时间范围，例如 7 天、30 天或 90 天。
+1. 在页面顶部选择时间范围，例如 7 天、30 天或 90 天。右上角选 **非品牌词**，只看没写你或竞品名字的问题；想一起看，选 **全部提示词**。
 2. 先看 Visibility、Share of voice 和 Avg rank 的整体数值；Citation Rate 到 **全部提示词** 的汇总条里看。
 3. 再看趋势线，判断最近是上升、下降还是稳定。
-4. 切换平台筛选，例如 ChatGPT、Gemini、Google AI Mode、Google AI Overview。
+4. 打开 **全部筛选 → 平台**，逐个查看，例如 ChatGPT、Gemini、Google AI Mode、Google AI Overview。
 5. 如果某个平台明显更差，记录下来，后续去 **全部提示词** 里按平台筛选。
 
 **看到结果后怎么判断**
@@ -214,7 +214,7 @@ Citation Rate 是 AI 回答中引用品牌自有 URL 的比例。
 **如何查看一个 Prompt**
 
 1. 打开 **全部提示词**。
-2. 在搜索框输入关键词，或按 Topic 筛选。
+2. 在搜索框输入关键词，或按 Topic 筛选。找不到写了品牌名的问题时，把右上角切到 **全部提示词**。
 3. 点击某一条 Prompt。
 4. 进入 Prompt 详情页面。
 5. 查看不同平台的 AI 回答。
@@ -995,7 +995,7 @@ GEO 诊断和 Agent 就绪度检测不是看 AI 已经怎么回答，而是看�
 - 页面结构混乱。
 - 重要信息只在图片里，文本不可读。
 
-## 15. AI 流量与 GA4：把 AI 可见性和网站流量连起来
+## 15. AI 来访与 GA4：把 AI 可见性和网站流量连起来
 
 **这个页面解决什么问题**
 
@@ -1005,24 +1005,21 @@ GA4 帮你看 AI 可见性变化是否影响网站流量。
 
 **如何打开**
 
-在左侧导航点击 **我的网站 → AI 流量**。还没连接数据源时，在 Google Analytics 卡片上点击 **立即连接**；也可以直接打开 `app.geoly.ai/integrations/ga4`。
+在左侧导航点击 **我的网站 → AI 来访**。还没连接时，页面上会显示连接卡片。
 
 **如何连接**
 
-1. 点击 Connect Google Analytics。
-2. 登录 Google 账号。
-3. 授权 GEOly 读取 GA4 数据。
-4. 选择正确的 GA4 Property。
-5. 保存。
+1. 点击 **Google Analytics** 按钮。
+2. 登录 Google 账号，授权 GEOly 读取 GA4 数据。
+3. 选择这个项目网站对应的媒体资源，点击 **使用这个媒体资源**。
 
 **如何使用**
 
-1. 打开 GA4 Traffic。
-2. 选择时间范围。
-3. 查看 Sessions、Page Views、Traffic Sources。
-4. 打开 GA4 Page Data。
-5. 输入或选择某个页面路径。
-6. 对比这个页面的 Citation 和流量变化。
+1. 选择最近 7 天或最近 30 天。
+2. 看 AI 会话、互动率、转化和占全站会话。
+3. 看趋势图，比较各 AI 助手带来的会话。
+4. 在 **AI 来访落地页** 里找到要看的页面。
+5. 到 **信源 → 引用来源** 对比这个页面的引用变化。
 
 **怎么判断结果**
 
@@ -1383,7 +1380,7 @@ Public Industry 和品牌自有监控是不同数据管线，采集范围、Topi
 
 **电商团队**
 
-重点看 **AI 商品、AI 流量、引用来源和商品相关提示词**。
+重点看 **AI 商品、AI 来访、引用来源和商品相关提示词**。
 
 你要回答：商品有没有被 AI 推荐，页面流量有没有变化，商品信息是否准确。
 

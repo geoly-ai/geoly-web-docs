@@ -1,6 +1,6 @@
 ---
 title: "Cloudflare Integration and AI Crawler Traffic"
-description: "Connect Cloudflare with your domain's Zone ID and a read-only API token, then see AI crawler requests, top paths, countries, and blocked events under My website → AI Traffic."
+description: "Connect Cloudflare with your domain's Zone ID and a read-only API token, then see AI crawler requests, request health, blocked requests, and the most-crawled paths under My website → AI crawlers."
 ---
 
 Connect a Cloudflare zone to GEOly to inspect AI crawler requests recorded for your site. This report concerns server-side requests identified by their User-Agent. It is separate from GA4 referral sessions and from GEOly's monitoring of AI answers.
@@ -65,29 +65,35 @@ The Zone ID must belong to the domain you want to analyze. Each domain has its o
 ## Step 3: Connect in GEOly
 
 1. Check that the project selected in the top-left corner is the right one. The Cloudflare connection belongs to the current project.
-2. Open the Cloudflare connect page. If no data source is connected yet, go to **My website → AI Traffic** and click **Connect now** on the Cloudflare card. If you already connected another source such as GA4, click **Connect Cloudflare in Integrations** on the **Platform Settings** tab of the same page. You can also open `app.geoly.ai/integrations/cloudflare` directly.
+2. In the Workspace sidebar, open **My website → AI crawlers**. If Cloudflare isn't connected yet, the page shows the connection form.
 3. Paste the Zone ID from step 1 into **Zone ID**, and the token from step 2 into **API Token**.
-4. Click **Connect Cloudflare**. After the check passes, GEOly opens the Cloudflare view of **AI Traffic**.
+4. Click **Connect Cloudflare**. After the check passes, the same page shows your crawler report.
 
 ![The Connect Cloudflare form in GEOly with Zone ID and API Token filled in](/images/cloudflare-integration/en-07-geoly-connect.jpg "Fill in and connect in GEOly")
 
-The connect page also shows where to find each value and links back to this guide. If the connection fails, follow the message and see **Troubleshooting** below. To disconnect later, open `app.geoly.ai/integrations/cloudflare`, click **Disconnect**, and delete the token on the Cloudflare **API Tokens** page.
+The form also shows where to find each value and links back to this guide. If the connection fails, follow the message and see **Troubleshooting** below. To disconnect later, open the **Settings** tab on **AI crawlers**, click **Disconnect**, and delete the token on the Cloudflare **API Tokens** page.
 
-## Choose the reporting scope
+## Choose the time range
 
-Select the available 7-day, 30-day, 90-day, or custom date window. Longer windows may be unavailable when the connected Cloudflare zone's analytics retention is shorter. Where the comparison control is available, keep the date window and comparison mode consistent before interpreting a change.
-
-Use the crawler selector to focus on a recognized crawler, or leave it unfiltered to inspect the recognized set. A filtered view is not a count of all traffic to the site.
+Choose **Last 7 days** or **Last 30 days**. If your Cloudflare plan keeps less data than that, GEOly shortens the window and says so on the page. The change against the previous period is hidden when Cloudflare no longer has that earlier data.
 
 ## Read the report
 
-The Cloudflare view can show recognized AI crawler requests, the crawlers identified in the selected window, request trends, commonly crawled paths, country distribution, and detected security events. A blocked-event section may be unavailable even when request analytics loads successfully; treat that as an incomplete report, not as proof that no event occurred.
+The **Overview** tab shows:
 
-To investigate a path, compare its request count and crawler mix with the selected window, then check the actual page content and Cloudflare rules. Use the security-event details to distinguish a recorded block or challenge from an ordinary request. Cloudflare request volume is not a count of unique visitors, completed page reads, or AI answers.
+- **AI crawler requests:** requests whose User-Agent matches a known AI crawler.
+- **Active crawlers:** how many AI companies requested your site in the period.
+- **Blocked:** AI crawler requests stopped by your Cloudflare security rules. GEOly counts up to 200 per day and 2,000 per period. **Unavailable** means the security data couldn't be read; it doesn't mean nothing was blocked.
+- **Failed requests:** the share of AI crawler requests that got a 4xx or 5xx response.
+- **Request health:** the split between 2xx, 3xx, 4xx, and 5xx responses.
+- **Requests by crawler:** a trend by day, week, or month.
+- **Most-crawled paths:** requests, share, and crawlers for each path.
+
+To investigate a path, compare its request count and crawler mix with the selected window, then check the actual page content and Cloudflare rules. To see individual blocked requests, open the security events in Cloudflare. Cloudflare request volume is not a count of unique visitors, completed page reads, or AI answers.
 
 ## Identification and data boundaries
 
-GEOly currently maps known User-Agent strings to ChatGPT, Claude, Perplexity, Gemini, Cohere, and Grok crawler groups. Unknown, changed, or spoofed User-Agent strings may not be classified. A missing crawler therefore does not prove that the service never accessed the site. The result also depends on Cloudflare's available analytics, the selected zone and date window, token permissions, and the relevant plan's data retention.
+GEOly currently maps known User-Agent strings to ChatGPT, Claude, Perplexity, Gemini, Google Vertex AI, Meta, ByteDance, Common Crawl, Apple, Amazon, DuckDuckGo, Mistral, Cohere, and Grok. Unknown, changed, or spoofed User-Agent strings may not be classified. A missing crawler therefore does not prove that the service never accessed the site. The result also depends on Cloudflare's available analytics, the selected zone and date window, token permissions, and the relevant plan's data retention.
 
 Cloudflare AI crawler requests must not be equated with:
 
@@ -104,5 +110,5 @@ Use the report to decide whether a page or rule needs investigation, then valida
 - **"Zone ID not found":** The Zone ID is wrong, belongs to another domain, or you pasted a domain name or URL. Copy the **Zone ID** again from the **API** card on the domain's **Overview** page.
 - **No data after connection:** Check the zone, token permissions, selected window, Cloudflare retention, and whether recognized crawler activity exists. There is no guaranteed fixed synchronization delay.
 - **A crawler is missing:** The User-Agent may be unknown or changed, or the request may be outside the selected scope. Absence is not proof that the crawler never visited.
-- **Blocked events are missing:** Request analytics and security-event data have separate availability and permission paths. A missing section is not proof that no blocking occurred.
+- **Blocked shows Unavailable:** Request analytics and security-event data have separate availability and permission paths. A missing number is not proof that no blocking occurred.
 - **Website performance:** GEOly reads Cloudflare's backend analytics API; this connection does not add a frontend script to the site.
