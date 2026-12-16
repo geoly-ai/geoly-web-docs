@@ -1,6 +1,6 @@
 ---
 title: "Cloudflare 集成操作手册"
-description: "用域名的区域 ID（Zone ID）和一个只读 API 令牌连接 Cloudflare，在「我的网站 → AI 流量」里查看 AI 爬虫请求、热门路径、来源地区和拦截事件。"
+description: "用域名的区域 ID（Zone ID）和一个只读 API 令牌连接 Cloudflare，在「我的网站 → AI 爬虫」里查看 AI 爬虫请求、请求健康、拦截次数和被抓最多的路径。"
 ---
 
 Cloudflare 集成用于回答“AI 爬虫是否来到网站、访问了哪些页面、是否被拦截”这类服务端问题。连接后，GEOly 会通过 Cloudflare API 读取指定域名区域（Zone）的请求与安全事件数据，不会向网站注入前端脚本。
@@ -71,32 +71,32 @@ Zone ID 必须来自你要分析的那个域名。多个域名各有自己的 Zo
 ## 四、在 GEOly 完成连接
 
 1. 确认左上角当前项目正确。Cloudflare 连接绑定到当前项目，多个项目需要分别连接；
-2. 打开 Cloudflare 连接页：还没连接任何数据源时，在 **My website → AI Traffic**（我的网站 → AI 流量）的 Cloudflare 卡片上点击 **Connect now**（立即连接）；已连接过 GA4 等其他数据源时，在同一页的 **Platform Settings**（平台设置）标签里点击 **Connect Cloudflare in Integrations**（前往集成连接 Cloudflare）。也可以直接打开 `app.geoly.ai/integrations/cloudflare`；
+2. 在工作台侧栏打开 **My website → AI crawlers**（我的网站 → AI 爬虫）。还没连接时，页面上就是连接表单；
 3. 把第二步复制的 Zone ID 粘贴到 **Zone ID**，把第三步复制的令牌粘贴到 **API Token**；
-4. 点击 **Connect Cloudflare**（连接 Cloudflare）。校验通过后会自动跳到 **AI Traffic**（AI 流量）的 Cloudflare 视图。
+4. 点击 **Connect Cloudflare**（连接 Cloudflare）。校验通过后，同一页会显示爬虫报告。
 
 ![在 GEOly 的 Connect Cloudflare 表单中填入 Zone ID 与 API Token，然后点击 Connect Cloudflare](/images/cloudflare-integration/en-07-geoly-connect.jpg "在 GEOly 填写并连接")
 
-连接页的输入框下方也有这两项的取值提示，以及回到本教程的链接。如果提示连接失败，按提示文字对照下文「常见问题与排错」检查。
+输入框下方也有这两项的取值提示，以及回到本教程的链接。如果提示连接失败，按提示文字对照下文「常见问题与排错」检查。
 
 ## 五、Cloudflare 数据看什么
 
-### 1. AI 爬虫与页面关系
+在 **我的网站 → AI 爬虫** 的 **概览** 里，从上到下有四块。
 
-页面顶部的关系图把“哪一种 AI 爬虫访问了哪一条页面路径”放在同一张图中：
+### 1. 四个指标
 
-- **左侧 AI 爬虫**：显示当前已识别的爬虫名称、请求数，以及它在关系图所展示请求中的占比；
-- **右侧页面路径**：显示所有已识别 AI 爬虫访问该路径的合计请求数；
-- **中间连线**：连接具体爬虫与页面，连线越粗，代表这组“爬虫 → 路径”的请求越多；
-- **悬停信息**：将鼠标停在连线上，可查看该爬虫访问该路径的准确请求数。
+- **AI 爬虫请求**：User-Agent 符合已知 AI 爬虫的请求数。它是服务器收到的 HTTP 请求次数，不是用户数、会话数、AI 答案曝光或引用次数；
+- **活跃爬虫**：这段时间来抓过你网站的 AI 公司数；
+- **被拦截**：被你的 Cloudflare 安全规则拦下的 AI 爬虫请求。每天最多统计 200 次，整段最多 2,000 次。显示「暂时读不到」时是没取到安全数据，不代表没有拦截；
+- **请求失败率**：AI 爬虫请求里返回 4xx 或 5xx 的比例。
 
-右侧优先展示所选周期内请求量最高的 10 条路径，其余路径会合并为“其他”。顶部的平台筛选可缩小关系图中的爬虫范围，适合回答“某个 AI 平台主要在抓哪些页面”。
+### 2. 请求健康
 
-请求数是服务器收到的 HTTP 请求次数，不是用户数、会话数、AI 答案曝光或引用次数。同一爬虫重复访问同一路径会重复计数。
+按 2xx、3xx、4xx、5xx 显示请求的构成。4xx 或 5xx 占比高时，先检查页面是否还在、源站是否稳定，再看 Cloudflare 规则有没有误拦。
 
-### 2. AI 流量趋势
+### 3. 请求趋势
 
-趋势图按日期展示各 AI 爬虫的请求变化，并以不同颜色区分爬虫。它适合判断：
+趋势图按爬虫显示每日、每周或每月的请求变化。它适合判断：
 
 - 发布新内容后是否出现新的抓取活动；
 - 某一爬虫的访问是否持续增长或突然中断；
@@ -104,33 +104,17 @@ Zone ID 必须来自你要分析的那个域名。多个域名各有自己的 Zo
 
 趋势上升只能说明抓取请求增加，不能直接证明品牌在 AI 答案中的曝光、引用或排名已经提升。需要到 **信源 → 引用来源** 和 **提示词 → 全部提示词** 的实际 AI 回答中继续验证。
 
-### 3. Top 被爬页面
+### 4. 被抓最多的路径
 
-该板块汇总所有已识别 AI 爬虫的请求，并按路径展示请求量最高的页面。每条路径同时显示请求数和在当前 Top 路径中的占比，可用于：
+表格列出 AI 爬虫请求最多的路径，以及每条路径的请求数、占比和来过的爬虫，可用于：
 
 - 找到最频繁被 AI 爬虫访问的产品页、文章或帮助文档；
 - 检查核心页面是否几乎没有被抓取；
-- 发现参数页、重复页或低价值路径是否消耗大量抓取请求；
-- 对照关系图，确认某条路径主要由哪些爬虫访问。
+- 发现参数页、重复页或低价值路径是否消耗大量抓取请求。
 
 这里展示的是抓取热度，不是引用排行。路径被频繁抓取后仍可能没有进入 AI 答案。
 
-### 4. AI 爬虫来源地区
-
-地区板块汇总 AI 爬虫请求的来源国家或地区。地图覆盖请求量最高的 10 个来源地区，右侧排行榜展示其中前 8 个。它反映请求出口网络的位置，不代表真实用户市场，也不代表该地区用户对品牌的需求。
-
-AI 爬虫可能通过云计算或代理基础设施发送请求，因此地区分布更适合用于异常排查、网络策略检查和访问模式比较。
-
-### 5. 被拦截爬虫排行与事件明细
-
-Cloudflare 安全数据分为两个相互补充的板块：
-
-- **被拦截爬虫排行**：按 AI 爬虫汇总被安全规则处理的次数，用于识别受影响最明显的平台；
-- **被拦截的爬虫事件**：展示时间、爬虫、路径、拦截动作和安全模块，帮助定位具体事件。
-
-拦截动作可能包括禁止访问、人机验证或 JS 验证，安全模块可能来自 WAF、自定义规则、速率限制或 Bot 识别。重点检查核心爬虫是否持续被拦截、哪些路径受影响，以及事件是否与 Cloudflare 规则变更同时出现。
-
-拦截数据的完整度受 Cloudflare 套餐、数据保留范围和 Token 可访问数据影响。修改 WAF、Bot 或速率限制规则属于高影响操作，应先由安全或运维负责人评估。若页面没有拦截事件，只能说明当前可查询范围内没有返回匹配事件，不能证明历史上从未发生拦截。
+想看单次拦截的时间、路径和规则，请到 Cloudflare 的安全事件里查。修改 WAF、Bot 或速率限制规则影响较大，应先由安全或运维负责人评估。
 
 ## 六、当前可识别的 AI 爬虫
 
@@ -139,9 +123,17 @@ GEOly 当前按 User-Agent 识别以下规则：
 | 平台 | 识别标识 |
 | --- | --- |
 | ChatGPT / OpenAI | GPTBot、ChatGPT-User、OAI-SearchBot |
-| Claude / Anthropic | ClaudeBot、Claude-Web、anthropic-ai |
-| Perplexity | PerplexityBot |
+| Claude / Anthropic | ClaudeBot、Claude-SearchBot、Claude-User、Claude-Web、anthropic-ai |
+| Perplexity | PerplexityBot、Perplexity-User |
 | Gemini / Google | Google-Extended、Googlebot-Extended |
+| Google Vertex AI | Google-CloudVertexBot |
+| Meta | meta-externalagent、meta-externalfetcher、FacebookBot |
+| ByteDance | Bytespider |
+| Common Crawl | CCBot |
+| Apple | Applebot |
+| Amazon | Amazonbot |
+| DuckDuckGo | DuckAssistBot |
+| Mistral | MistralAI-User |
 | Cohere | cohere-ai |
 | Grok | GrokBot |
 
@@ -149,7 +141,7 @@ GEOly 当前按 User-Agent 识别以下规则：
 
 ## 七、时间范围与数据边界
 
-Cloudflare 分析支持最近 7 天、30 天、90 天和自定义日期。实际可查询的最长范围会受到 Cloudflare 套餐与数据保留策略限制，页面会按当前可用范围进行约束。
+时间可以选最近 7 天或最近 30 天。你的 Cloudflare 套餐保留的数据不够长时，GEOly 会缩短时间范围并在页面上说明。上一期的数据已经超出保留期时，不显示环比。
 
 GEOly 在打开或刷新分析页时向 Cloudflare 查询数据，不采用固定“同步 1–2 小时后入库”的流程。Cloudflare 自身的数据可用性或延迟仍可能随套餐和接口变化。
 
@@ -165,7 +157,7 @@ GEOly 在打开或刷新分析页时向 Cloudflare 查询数据，不采用固�
 ### 技术与安全团队
 
 1. 观察 AI 爬虫趋势是否突然下降；
-2. 检查拦截事件与受影响路径；
+2. 检查被拦截次数和请求失败率，再到 Cloudflare 的安全事件里找受影响的路径；
 3. 对照 Cloudflare WAF/Bot 规则变更时间；
 4. 验证 robots.txt、缓存和源站响应是否正常。
 
@@ -226,6 +218,6 @@ AI 爬虫请求通常不会执行 GA4 脚本，因此不应把 Cloudflare 请求
 - 使用仅限目标 Zone 的只读 Token；
 - 不要在聊天、截图或工单中暴露 Token；
 - 人员或供应商变更时及时轮换 Token；
-- 如需停止访问，打开 `app.geoly.ai/integrations/cloudflare` 点击 **Disconnect**（断开连接），并在 Cloudflare 的 **API Tokens**（API 令牌）页删除对应令牌。
+- 如需停止访问，在 **AI 爬虫** 页的 **设置** 里点击 **Disconnect**（断开连接），并在 Cloudflare 的 **API Tokens**（API 令牌）页删除对应令牌。
 
 断开连接会停止后续读取，但不会修改 Cloudflare 配置，也不会删除 Cloudflare 原始数据。

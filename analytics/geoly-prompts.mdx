@@ -73,7 +73,7 @@ GEOly does not replace judgment with a single “Prompt quality score.” Qualit
 | One purpose | One Prompt answers one decision question | Thermal-camera drones for solar inspections | Mixing price, after-sales service, and travel filming |
 | Concrete context | State the task, user, or environment | `solar panel inspections` | “Best for every industry” without a use case |
 | Decision criteria | Use interpretable criteria such as best, compare, under $X, or for beginners | `best` + inspection use case | Adjectives with no testable meaning |
-| Reproducibility | Country/region, platform, and time window can stay fixed | US + All Platforms + Last 30 Days | Rewriting the question or mixing countries between checks |
+| Reproducibility | Country/region, platform, and time window can stay fixed | US + all platforms + Last 30 days | Rewriting the question or mixing countries between checks |
 | Actionability | The answer and citations can point to product facts, specifications, or cases | Check whether Acme is mentioned, where, and with which URLs | Optimizing only for brand appearance without evidence |
 
 ### Build Prompt types around Acme
@@ -106,12 +106,12 @@ A strong monitoring setup is a set of questions, not one isolated Prompt. Start 
 1. Confirm the current project. Do not mix data from different projects.
 2. Use a real buying, comparison, usage, or information question rather than a broad keyword.
 3. Select the correct country or region. AI platforms search from that regional perspective; keep it consistent when comparing results.
-4. Choose the observation window. The list defaults to the most recent 30 days; the toolbar can change the time range and platform.
+4. Choose the observation window. The list defaults to the most recent 30 days; use the filter bar at the top to change the time range or add filters.
 
 ## A complete workflow with Acme
 
 1. Select **Acme** in the project switcher at the top left. Confirm the current project and plan before reading any results.
-2. Open **Prompts → All prompts** and set the time range, platform, and tags. A first pass can start with **Last 30 Days** and **All Platforms** on the **Active** tab, then narrow the scope.
+2. Open **Prompts → All prompts** and set the time range in the filter bar. A first pass can start with **Last 30 days** and no platform filter on the **Active** tab. To narrow the scope, open **All filters** and choose platforms or tags.
 3. Click **Add Prompt** and enter the category Prompt: `What are the best thermal camera drones for solar panel inspections?` Choose the correct country and use Topics or Tags such as solar inspection and thermal camera.
 4. Click **Save Prompt**. This creates the Prompt and a pending monitoring task; it does not mean a completed Record exists. Wait for the task, then refresh the list.
 5. In the list, confirm the Prompt text, country, status, and Records. A counter such as `71/500` means Prompt quota used / plan Prompt limit—not Responses, completed Records, or Visibility.
@@ -176,11 +176,11 @@ When reporting results, state the plan, filters, date range, and completed Recor
 The desktop layout has a topic rail on the left and the Prompt list on the right. On narrow screens, the topic rail becomes horizontal chips.
 
 - **Topics**: view all topics, no topic, or a custom topic. Custom topics can be created, renamed, opened, or deleted. Deleting a topic does not delete its Prompts; they become uncategorized.
-- **Time and platform**: global toolbar filters. Keep both unchanged when comparing periods.
+- **Filter bar**: the time range has its own button. **All filters** holds Tags, Branding, Platforms, Topics, Countries, Mentions, and Metrics. Active filters appear in the row below; click **Reset** to clear them. Keep the same filters when comparing periods.
+- **Non-branded, Branded, or All prompts**: switch at the top right. The list opens on **Non-branded** Prompts, which don't name you or a competitor. Choose **All prompts** to see both.
 - **Active / Archived**: tabs above the list. Archiving a Prompt stops its daily runs and keeps its history; archived Prompts still count toward the plan's Prompt total until they are deleted permanently.
-- **Tags**: filter by one or more tags; the tag manager can rename or delete tags.
+- **Tags**: filter by one or more tags in **All filters → Tags**; the tag manager can rename or delete tags.
 - **Search**: search Prompt text in the second toolbar row. Results update after a short debounce (about 700 ms).
-- **Clear**: clear text and tag filters from the toolbar. Topic selection is controlled by the topic rail.
 
 Filtering and sorting are server-side and paginated. Page sizes are 10, 25, 50, or 100. Do not treat the current page as the complete result set.
 

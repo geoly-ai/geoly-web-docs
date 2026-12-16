@@ -1,52 +1,53 @@
 ---
-title: "GA4 and AI Traffic Operation Guide"
+title: "GA4 and AI referrals guide"
 ---
 
-GEOly connects to Google Analytics 4 (GA4) with read-only OAuth access so you can measure traffic that reaches your site from AI sources. The connection setup and the traffic report are separate surfaces.
+GEOly connects to Google Analytics 4 (GA4) with read-only OAuth access so you can measure traffic that reaches your site from AI sources. The connection, the report, and the settings are all on one page: **My website → AI referrals**.
 
 ## Where to find it
 
-1. Open the GA4 connect page. If no data source is connected yet, go to **My website → AI Traffic** and click **Connect now** on the Google Analytics card. If you already connected another source such as Cloudflare, click **Connect Google Analytics in Integrations** on the **Platform Settings** tab of the same page. You can also open `app.geoly.ai/integrations/ga4` directly.
-2. Click **Connect Google Analytics** and sign in with the Google account that can access the required GA4 property.
-3. Select one or more available GA4 properties and bind them to the current project.
-4. After binding, open **My website → AI Traffic** and select the property and reporting window.
+1. In the Workspace sidebar, open **My website → AI referrals**.
+2. Click **Google Analytics** and sign in with the Google account that can access the required GA4 property.
+3. Choose the GA4 property for this project's website and click **Use this property**. Each project uses one property.
+4. The same page now shows your report on the **Overview** tab.
 
 Only an `owner` or `admin` of the project's organization can read the available properties, bind a property, or disconnect GA4. GEOly requests the Google Analytics read-only scope; it does not write to the GA4 property.
 
-## Choose a property and reporting window
+## Change the property or the time range
 
-The GA4 connection page lists the accounts and properties available to the authorized Google account. Select the property that contains the current project's website data. If several properties are bound, use the property selector in AI Traffic to change the active property.
+To switch to another property, reconnect, or disconnect, open the **Settings** tab on **AI referrals**.
 
-AI Traffic supports the available 7-day, 30-day, 90-day, and custom windows. Depending on the selected window, compare the current period with the previous period, previous month, or previous year. Keep the property, window, and comparison mode fixed when comparing results.
+On the **Overview** tab, choose **Last 7 days** or **Last 30 days**. Keep the property and the time range fixed when comparing results.
 
-## What AI Traffic reports
+## What AI referrals reports
 
-The report reads the selected property's GA4 data and can include:
+The numbers at the top cover sessions from AI assistants only, not your whole site:
 
-- sessions, page views, active users, and new users;
-- bounce rate, average session duration, and engagement rate;
-- AI-source sessions, engaged sessions, conversions, purchase key-event rate, ecommerce purchases, and purchase revenue when the property returns those events;
-- trends over time and changes against the selected comparison period;
-- source distribution, landing pages, channel groups, device categories, countries, and new-versus-returning users.
+- **AI sessions:** sessions whose source is an AI assistant.
+- **Engagement rate:** engaged AI sessions ÷ AI sessions. GA4 counts a session as engaged when it lasts over 10 seconds, has a key event, or views 2 or more pages.
+- **Conversions:** key events triggered in AI sessions. **Not set up** means the property has no key events.
+- **Share of all sessions:** AI sessions ÷ all sessions on your site in the same period.
+- **Revenue:** purchase revenue from AI sessions. It appears for ecommerce properties only.
 
-The AI-source view groups matching referral sources into the AI platforms that GEOly recognizes. A source that is missing or classified as unknown does not prove that no AI referral occurred; it can reflect GA4 attribution, tagging, data retention, the selected window, or the current recognition rules.
+Below them:
 
-![AI Traffic reading map showing selected GA4 scope, AI referrals, visitor behavior, and optional conversion data](/images/google-analytics-help-docs/ce36169c60.jpg "GEOly AI Traffic reading map")
+- **AI sessions by assistant:** a trend by day, week, or month.
+- **Landing pages from AI:** the top 25 landing pages by sessions, with the assistant, sessions, and engagement. Ecommerce properties also show purchase rate and revenue. You can filter the table by assistant.
 
-This reading map explains how to interpret the report; it is not a screenshot of the application.
+GEOly groups matching referral sources into the AI platforms that GEOly recognizes. A source that is missing or classified as unknown does not prove that no AI referral occurred; it can reflect GA4 attribution, tagging, data retention, the selected window, or the current recognition rules.
 
 ## Read the report in context
 
-Use the overview to understand the selected property's traffic volume and engagement. Use the AI-source table and trend to compare recognized AI referral sources. Use landing-page, device, country, and new-versus-returning breakdowns to decide which pages or markets need investigation.
+Use the numbers at the top to see how much traffic AI assistants send and how engaged it is. Use the trend to compare assistants over time. Use the landing-page table to decide which pages need investigation.
 
 For conversion and revenue analysis, confirm that the GA4 property has the relevant key events and ecommerce tracking configured. A zero or missing conversion value can mean that the event is not configured or is outside the selected scope.
 
 ## Common mistakes
 
-- AI Traffic is GA4 referral data. It is not the same as GEOly Prompt mentions, citations, AIGVR, Share of Model, or public Explore estimates.
+- AI referrals is GA4 referral data. It is not the same as GEOly Prompt mentions, citations, AIGVR, Share of Model, or public Explore estimates.
 - A recognized AI referral session is not proof that an AI answer cited the brand or caused a purchase.
 - Purchase revenue and conversion values come from the connected GA4 property and its event configuration; they are not GEOly's estimate of total revenue.
 - Results can differ from the GA4 interface because of date ranges, filters, attribution settings, consent handling, sampling, and data processing time.
 - Disconnecting GA4 removes the stored connection and property binding from GEOly; it does not delete data from Google Analytics.
 
-Use AI Traffic to connect AI referral activity with first-party analytics. Use **Prompts → All prompts**, **Home → Overview**, and **Sources → Citations** to investigate what AI systems say, cite, and recommend about the brand.
+Use AI referrals to connect AI visits with first-party analytics. Use **Prompts → All prompts**, **Home → Overview**, and **Sources → Citations** to investigate what AI systems say, cite, and recommend about the brand.
