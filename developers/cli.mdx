@@ -330,18 +330,19 @@ geoly call get_competitor_polarity --time_range 30d
 geoly call get_brand_search_queries --mode overview --time_range 30d --platform chatgpt
 ```
 
-### Traffic: GA4 and Cloudflare
+### Traffic: GA4, Search Console, and Cloudflare
 
 | Tool | Answers |
 | --- | --- |
-| `get_ga4_traffic_data` | AI-referred sessions next to whole-site traffic from GA4; page-level data with `page_path`. |
-| `get_cf_traffic_data` | AI crawler requests to your site from Cloudflare, including blocked crawlers. |
+| `get_traffic_data --source ga4` | AI-referred sessions next to whole-site traffic from GA4; page-level data with `page_path`. |
+| `get_traffic_data --source gsc` | Clicks, impressions, and ranking from Google Search Console, including AI Overviews and AI Mode. |
+| `get_traffic_data --source cloudflare` | AI crawler requests to your site from Cloudflare, including blocked crawlers. |
 
 ```sh
-geoly call get_ga4_traffic_data --time_range 30d
+geoly call get_traffic_data --source ga4 --time_range 30d
 ```
 
-Both need the matching integration connected in GEOly; `get_brand_context` shows which ones are ready.
+Each one needs the matching integration connected in GEOly; `get_brand_context` shows which ones are ready.
 
 ### Site audits and Agent Ready
 

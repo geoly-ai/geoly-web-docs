@@ -91,6 +91,7 @@
                 "group": "Integrations",
                 "icon": "plug",
                 "pages": [
+                  "integrations/google-search-console",
                   "integrations/google-analytics-help-docs",
                   "integrations/cloudflare-integration",
                   "integrations/github-connector"
@@ -292,6 +293,7 @@
                 "group": "集成",
                 "icon": "plug",
                 "pages": [
+                  "zh/integrations/google-search-console",
                   "zh/integrations/google-analytics-help-docs",
                   "zh/integrations/cloudflare-integration",
                   "zh/integrations/github-connector"
