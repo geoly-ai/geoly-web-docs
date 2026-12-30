@@ -35,6 +35,9 @@ const GROUPS = [
       'get_current_date',
       'get_quota',
       'resolve_my_brand_public',
+      'list_project_members',
+      'search_docs',
+      'read_doc',
     ],
   },
   {
@@ -62,6 +65,8 @@ const GROUPS = [
       'get_prompt_record_detail',
       'get_prompt_citations',
       'get_brand_search_queries',
+      'get_prompt_suggestion_generation',
+      'list_prompt_suggestions',
     ],
   },
   {
@@ -89,8 +94,8 @@ const GROUPS = [
   },
   {
     key: 'website',
-    en: 'Your website: audits, site-fix actions, agent readiness, AI traffic',
-    zh: '你的网站：诊断、修复行动、Agent 就绪度、AI 流量',
+    en: 'Your website: audits, site-fix actions, agent readiness, traffic and Google Search',
+    zh: '你的网站：诊断、修复行动、Agent 就绪度、流量与 Google 搜索',
     tools: [
       'get_audit_list',
       'get_audit_detail',
@@ -113,6 +118,14 @@ const GROUPS = [
       'archive_prompt',
       'create_competitor',
       'trigger_prompt',
+      'generate_prompt_suggestions',
+      'finalize_prompt_suggestions',
+      'update_prompt_suggestions',
+      'create_actions',
+      'update_actions',
+      'update_actions_status',
+      'update_action_steps',
+      'delete_actions',
     ],
   },
   {

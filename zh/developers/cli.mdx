@@ -285,11 +285,11 @@ geoly call list_brand_answers --time_range 7d --platform gemini --only_mentioned
 | 工具 | 能回答什么 |
 | --- | --- |
 | `get_citation_overview` | AI 回答引用了哪些域名、你的占比、变化最大的域名。 |
-| `list_citation_domains` | 被引用域名列表，包括“只看缺口”视图（提到了竞品、没提到你）。 |
-| `get_domain_detail` / `get_page_detail` | 单个域名或单个 URL 的引用详情。 |
+| `get_citation_overview --section table` | 被引用域名列表，包括“只看缺口”视图（提到了竞品、没提到你）。 |
+| `get_domain_detail` / `get_url_detail` | 单个域名或单个 URL 的引用详情。 |
 
 ```sh
-geoly call list_citation_domains --time_range 30d --gap_only --page_size 20
+geoly call get_citation_overview --section table --time_range 30d --gap_only --page_size 20
 ```
 
 ### 竞品与品牌库
@@ -308,13 +308,13 @@ geoly call get_competitor_list --status tracked
 
 | 工具 | 能回答什么 |
 | --- | --- |
-| `get_competitor_polarity` | AI 在回答里更偏向哪些竞品而不是你——即 AI Verdict 页的对比榜。 |
-| `get_risk_context_sources` | 评价你品牌的回答引用了哪些信源，以及其中负面评价的占比。 |
-| `get_brand_mention_samples` | 最近提到你的回答样本及上下文。 |
+| `get_verdict --view competitors` | AI 在回答里更偏向哪些竞品而不是你——即 AI Verdict 页的对比榜。 |
+| `get_verdict --view sources` | 评价你品牌的回答引用了哪些信源，以及其中负面评价的占比。 |
+| `list_brand_answers --view mention_samples` | 最近提到你的回答样本及上下文。 |
 | `get_sentiment_dashboard` | 回答级别的情感分布与趋势。 |
 
 ```sh
-geoly call get_competitor_polarity --time_range 30d
+geoly call get_verdict --view competitors --time_range 30d
 ```
 
 ### AI 检索词
@@ -346,8 +346,8 @@ geoly call get_traffic_data --source ga4 --time_range 30d
 | 工具 | 能回答什么 |
 | --- | --- |
 | `get_audit_list` / `get_audit_detail` | GEO 审计历史，以及单份报告的得分、问题和修复建议。 |
-| `get_audit_pages` | 整站审计的逐页结果。 |
-| `get_agent_ready_scans` / `get_agent_ready_scan_detail` | 你的 Agent Readiness 扫描记录与单次扫描的完整结果。 |
+| `get_audit_detail --section pages` | 整站审计的逐页结果。 |
+| `get_agent_ready_scans` | 你的 Agent Readiness 扫描记录与单次扫描的完整结果。 |
 
 ```sh
 geoly call get_audit_detail --audit_id <audit_id>
@@ -360,9 +360,9 @@ geoly call get_audit_detail --audit_id <audit_id>
 | 工具 | 能回答什么 |
 | --- | --- |
 | `search_public_entities` | 把品牌、品类、话题或域名解析成公开数据 ID。 |
-| `get_public_category` / `get_public_topic_brand_leaderboard` | 某个品类或话题下，谁在 AI 回答中领先。 |
-| `compare_public_brands` | 2–4 个品牌在同一维度上并排对比。 |
-| `list_public_shopping_boards` | 跨品类看 AI 最常推荐哪些商品。 |
+| `get_public_category` / `get_public_topic --view brand_leaderboard` | 某个品类或话题下，谁在 AI 回答中领先。 |
+| `get_public_brand --brand_ids` | 2–4 个品牌在同一维度上并排对比。 |
+| `list_public_shopping_products --view boards` | 跨品类看 AI 最常推荐哪些商品。 |
 | `get_public_sources_overview` / `get_public_source_domain_detail` | 被引用最多的信源域名，以及单个域名的画像。 |
 
 ```sh
@@ -418,7 +418,7 @@ geoly schema get_brand_overview    # 工具描述 + 完整入参 schema
 ```sh
 geoly call get_brand_overview --time_range 30d --platform chatgpt          # 普通参数
 geoly call get_prompt_list --page 1 --page_size 20 --compact               # 布尔参数：写上即为 true
-geoly call compare_public_brands --brand_ids '["<id_a>","<id_b>"]' --country US --language en   # 数组：传 JSON
+geoly call get_public_brand --brand_ids '["<id_a>","<id_b>"]' --country US --language en   # 数组：传 JSON
 geoly call get_prompt_list --data '{"page":1,"page_size":20,"sort_by":"visibility","sort_order":"desc"}'
 echo '{"time_range":"7d"}' | geoly call get_brand_overview --input -
 ```

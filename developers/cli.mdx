@@ -288,11 +288,11 @@ geoly call list_brand_answers --time_range 7d --platform gemini --only_mentioned
 | Tool | Answers |
 | --- | --- |
 | `get_citation_overview` | Which domains AI answers cite, your share, and the biggest movers. |
-| `list_citation_domains` | The cited-domain table, including the gaps-only view (a competitor is mentioned, you are not). |
-| `get_domain_detail` / `get_page_detail` | One domain's or one URL's citation profile. |
+| `get_citation_overview --section table` | The cited-domain table, including the gaps-only view (a competitor is mentioned, you are not). |
+| `get_domain_detail` / `get_url_detail` | One domain's or one URL's citation profile. |
 
 ```sh
-geoly call list_citation_domains --time_range 30d --gap_only --page_size 20
+geoly call get_citation_overview --section table --time_range 30d --gap_only --page_size 20
 ```
 
 ### Competitors and the brand library
@@ -311,13 +311,13 @@ geoly call get_competitor_list --status tracked
 
 | Tool | Answers |
 | --- | --- |
-| `get_competitor_polarity` | Which competitors AI answers prefer over you — the AI Verdict board. |
-| `get_risk_context_sources` | Sources cited in answers that judge your brand, with the share of negative judgments. |
-| `get_brand_mention_samples` | Recent answers that mention you, with the surrounding text. |
+| `get_verdict --view competitors` | Which competitors AI answers prefer over you — the AI Verdict board. |
+| `get_verdict --view sources` | Sources cited in answers that judge your brand, with the share of negative judgments. |
+| `list_brand_answers --view mention_samples` | Recent answers that mention you, with the surrounding text. |
 | `get_sentiment_dashboard` | Answer-level sentiment distribution and trend. |
 
 ```sh
-geoly call get_competitor_polarity --time_range 30d
+geoly call get_verdict --view competitors --time_range 30d
 ```
 
 ### AI search queries
@@ -349,8 +349,8 @@ Each one needs the matching integration connected in GEOly; `get_brand_context` 
 | Tool | Answers |
 | --- | --- |
 | `get_audit_list` / `get_audit_detail` | Your GEO audit history, and one report with scores, issues, and how to fix them. |
-| `get_audit_pages` | Per-page results of a site audit. |
-| `get_agent_ready_scans` / `get_agent_ready_scan_detail` | Your Agent Readiness scans and one scan's full result. |
+| `get_audit_detail --section pages` | Per-page results of a site audit. |
+| `get_agent_ready_scans` | Your Agent Readiness scans and one scan's full result. |
 
 ```sh
 geoly call get_audit_detail --audit_id <audit_id>
@@ -363,9 +363,9 @@ Cross-brand data on categories, topics, brands, shopping shelves, and citation s
 | Tool | Answers |
 | --- | --- |
 | `search_public_entities` | Resolve a brand, category, topic, or domain name to public IDs. |
-| `get_public_category` / `get_public_topic_brand_leaderboard` | Who leads a category or topic in AI answers. |
-| `compare_public_brands` | Two to four brands side by side on one facet. |
-| `list_public_shopping_boards` | Which products AI recommends most across categories. |
+| `get_public_category` / `get_public_topic --view brand_leaderboard` | Who leads a category or topic in AI answers. |
+| `get_public_brand --brand_ids` | Two to four brands side by side on one facet. |
+| `list_public_shopping_products --view boards` | Which products AI recommends most across categories. |
 | `get_public_sources_overview` / `get_public_source_domain_detail` | The most-cited source domains, and one domain's profile. |
 
 ```sh
@@ -421,7 +421,7 @@ Parameter flags use schema names verbatim, underscores included:
 ```sh
 geoly call get_brand_overview --time_range 30d --platform chatgpt          # scalars
 geoly call get_prompt_list --page 1 --page_size 20 --compact               # booleans: presence
-geoly call compare_public_brands --brand_ids '["<id_a>","<id_b>"]' --country US --language en   # arrays: JSON
+geoly call get_public_brand --brand_ids '["<id_a>","<id_b>"]' --country US --language en   # arrays: JSON
 geoly call get_prompt_list --data '{"page":1,"page_size":20,"sort_by":"visibility","sort_order":"desc"}'
 echo '{"time_range":"7d"}' | geoly call get_brand_overview --input -
 ```
