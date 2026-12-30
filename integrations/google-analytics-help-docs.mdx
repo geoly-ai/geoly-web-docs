@@ -17,24 +17,44 @@ Only an `owner` or `admin` of the project's organization can read the available 
 
 To switch to another property, reconnect, or disconnect, open the **Settings** tab on **AI referrals**.
 
-On the **Overview** tab, choose **Last 7 days** or **Last 30 days**. Keep the property and the time range fixed when comparing results.
+On the **Overview** tab, choose a time range: all time, the last 7, 14, or 30 days, or a custom range. "Last 30 days" is 30 calendar days, today included.
+
+The page reads your data live from Google Analytics and goes back 4 to 5 weeks. The earliest day you can pick is the Monday four weeks before the current week, so on Mondays 30 days isn't available yet and the page shows the shorter range. For longer periods, ask the GEOly Agent or use the MCP server.
+
+By default the numbers are compared with the previous period. When that period starts before the earliest day the page can read, the change shows **–**. Comparing with the previous month or year is available only when those dates are within reach, which is rare here; use the Agent or MCP for that. Keep the property and the time range fixed when comparing results.
+
+## Filter the report
+
+Filter by AI assistant, device, or country. Filters apply to the numbers, the chart, and all the cards, and they stay in the page address: a teammate who opens your link sees the same filters, with their own time range. Click **Reset** to clear them.
 
 ## What AI referrals reports
 
 The numbers at the top cover sessions from AI assistants only, not your whole site:
 
-- **AI sessions:** sessions whose source is an AI assistant.
-- **Engagement rate:** engaged AI sessions ÷ AI sessions. GA4 counts a session as engaged when it lasts over 10 seconds, has a key event, or views 2 or more pages.
-- **Conversions:** key events triggered in AI sessions. **Not set up** means the property has no key events.
-- **Share of all sessions:** AI sessions ÷ all sessions on your site in the same period.
-- **Revenue:** purchase revenue from AI sessions. It appears for ecommerce properties only.
+- **AI referral sessions:** sessions that came from an AI assistant.
+- **Conversions:** key events triggered in those sessions.
+- **Conversion rate:** the share of AI referral sessions with at least one key event of any kind, not only purchases.
+- **Engagement rate:** engaged AI referral sessions ÷ AI referral sessions. GA4 counts a session as engaged when it lasts over 10 seconds, has a key event, or views 2 or more pages.
+- **Revenue:** purchase revenue from AI referral sessions, in your property's currency. It appears only when there is revenue.
+
+The line above them shows which assistant leads and what share of your whole site's sessions came from AI.
 
 Below them:
 
-- **AI sessions by assistant:** a trend by day, week, or month.
-- **Landing pages from AI:** the top 25 landing pages by sessions, with the assistant, sessions, and engagement. Ecommerce properties also show purchase rate and revenue. You can filter the table by assistant.
+- **Sessions over time:** one line per assistant, by day, week, or month. Switch the chart to conversions, or choose which assistants to draw.
+- **By source, By landing page, and By device:** sessions, engagement rate, and conversion rate for each row. **By country** shows sessions, on a map or as a list. Landing pages are listed without query strings, so one page is one row. Expand a card to see every row, or export it.
 
-GEOly groups matching referral sources into the AI platforms that GEOly recognizes. A source that is missing or classified as unknown does not prove that no AI referral occurred; it can reflect GA4 attribution, tagging, data retention, the selected window, or the current recognition rules.
+## Which sessions count as AI
+
+A session counts as an AI referral when any of these is true:
+
+- its source is on GEOly's list of known AI assistant sites, such as ChatGPT, Gemini, Claude, Perplexity, Copilot, Grok, Deepseek, Doubao, Kimi, and Qwen;
+- GA4 itself put it in the **AI Assistant** channel;
+- its medium is `ai-assistant`.
+
+This is wider than GA4's own AI Assistant channel, so the number can be higher than the one in GA4. Clicks from Google AI Overviews and AI Mode are **not** included: GA4 counts them as Organic Search.
+
+Some AI visits can't be recognized. When an app or browser doesn't pass on where the visitor came from, GA4 usually files the visit under Direct.
 
 ## Read the report in context
 
@@ -48,6 +68,7 @@ For conversion and revenue analysis, confirm that the GA4 property has the relev
 - A recognized AI referral session is not proof that an AI answer cited the brand or caused a purchase.
 - Purchase revenue and conversion values come from the connected GA4 property and its event configuration; they are not GEOly's estimate of total revenue.
 - Results can differ from the GA4 interface because of date ranges, filters, attribution settings, consent handling, sampling, and data processing time.
+- If your Google authorization expires, the page stops showing data and asks you to reconnect.
 - Disconnecting GA4 removes the stored connection and property binding from GEOly; it does not delete data from Google Analytics.
 
 Use AI referrals to connect AI visits with first-party analytics. Use **Prompts → All prompts**, **Home → Overview**, and **Sources → Citations** to investigate what AI systems say, cite, and recommend about the brand.

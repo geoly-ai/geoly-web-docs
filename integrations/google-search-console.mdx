@@ -1,0 +1,87 @@
+---
+title: "Google Search Console guide"
+description: "Connect Google Search Console with read-only access to see your clicks, impressions, and ranking in Google Search, how you appear in AI Overviews and AI Mode, and which pages Google and AI engines disagree on."
+---
+
+GEOly connects to Google Search Console with read-only access. It shows how your pages perform in Google Search next to how AI engines read and cite them.
+
+## Connect your site
+
+1. In the Workspace sidebar, under **Google Search Console**, open **Search Console setup**.
+2. Click **Google Search Console** and sign in with the Google account that can see your site in Search Console. Keep the Search Console permission checked.
+3. Under **Select the properties to track**, GEOly preselects the properties that match your project's website or brand name. Check the list, adjust it, and save.
+
+Only an owner or admin of the project can connect, change properties, or disconnect.
+
+A project can track one or more properties. Google counts each property separately, so GEOly never adds their numbers together. When you track more than one, switch between them at the top of the page.
+
+After you connect, the most recent 60 days come in first. Older days, up to about 16 months back, fill in over the following days. Days that haven't arrived yet are shaded on the chart. They don't mean you had no traffic.
+
+## AI search and Total
+
+The **Search type** filter decides what the numbers cover. The pages open on **AI search**.
+
+| Search type | What it covers |
+| - | - |
+| **AI search** | Clicks and impressions from Google's generative AI features in Search, such as AI Overviews and AI Mode, as one combined number. Google doesn't split them further. |
+| **Total** | All of Google web search. |
+
+Three limits of AI search data come from Google:
+
+- it starts on May 18, 2026, so earlier days are empty;
+- it has no ranking position;
+- it has no search queries. To see queries, use **Total** or the **Queries** page.
+
+The Gemini app isn't part of Search Console.
+
+## The four pages
+
+### Performance
+
+Clicks, impressions, average CTR, and average position for the whole property, with a chart by day, week, or month. With **AI search** selected, you also see AI search clicks as a share of all web search clicks. Below are the top pages, countries, and devices. **Total** adds the top queries.
+
+### Findings
+
+Findings compares Google with the AI answers this project monitors, and lists pages where the two disagree:
+
+- **Ranking but not cited:** pages with at least 1,000 impressions on Google's first page and fewer than two AI citations. Google trusts them, but AI engines rarely use them. They are good candidates for clearer, more quotable answers.
+- **Cited but not ranking:** pages with at least five AI citations and either fewer than 100 impressions or an average position beyond 20. AI engines already use them, so they may be worth supporting in search.
+
+Each row also shows when Google last crawled the page and whether Google kept the canonical URL you declared. If data for the period is incomplete, Findings says so instead of showing a verdict.
+
+### Pages
+
+Every page that appeared in Google Search in the period, with a trend for the top pages. Search, sort, and export the list.
+
+### Queries
+
+What people searched on Google before they saw your site. Google withholds rare queries for privacy, so these rows add up to less than the property total.
+
+## Time range, comparison, and filters
+
+- Choose the last 7, 14, 30, 90, 180, or 365 days, all time, or a custom range, and compare with the previous period, the previous month, or the previous year.
+- When there is no data for the comparison period, the change shows **–**.
+- Filter by country or device on **Performance**, **Pages**, and **Queries**. You can also click a country or device in a card to filter the whole page.
+- With a country or device filter, page and query rows come straight from Google, which keeps about 16 months and limits how many rows it returns. Long lists may be incomplete, and the page tells you when that happens.
+- Dates are Pacific Time, as Google reports them.
+
+Google finalizes search data after about three days, so the most recent days can still change.
+
+## Use it with the Agent, MCP, and CLI
+
+Ask the GEOly Agent about your search performance, or choose **Add to agent** in a chart's menu to start from what you see.
+
+MCP and CLI clients read the same data with `get_traffic_data` and `source` set to `gsc`. There, the default search type is **Total**, while the page opens on **AI search**. Set the same search type and dates before you compare numbers.
+
+## Manage or disconnect
+
+Open **Settings → Search Console** to change properties, re-authorize Google, or remove the integration. Removing it deletes the Search Console data GEOly saved for this project. It doesn't change anything in Google Search Console.
+
+To revoke access completely, remove GEOly from the third-party apps in your Google account. This also disconnects Google Analytics and other GEOly projects that use the same Google account.
+
+## Troubleshooting
+
+- **My site isn't in the list.** The Google account must have access to the property in Search Console, and the property must be verified there. Try another account, or ask the property owner for access.
+- **The numbers stopped on a certain date.** The Google authorization may have expired, or the account may have lost access to the property. Click **Re-authorize** on the page.
+- **Numbers differ from Search Console.** Check that the property, search type, dates, and filters match. GEOly shows web search only, not image, video, or news search.
+- **Clicks here differ from AI referrals.** Search Console counts clicks on Google's results. [AI referrals](/integrations/google-analytics-help-docs) counts sessions that AI assistants send to your site, measured by GA4. GA4 counts visits from AI Overviews and AI Mode as Organic Search, so they aren't in AI referrals.

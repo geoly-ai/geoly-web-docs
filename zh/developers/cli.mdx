@@ -327,15 +327,16 @@ geoly call get_competitor_polarity --time_range 30d
 geoly call get_brand_search_queries --mode overview --time_range 30d --platform chatgpt
 ```
 
-### 流量：GA4 与 Cloudflare
+### 流量：GA4、Search Console 与 Cloudflare
 
 | 工具 | 能回答什么 |
 | --- | --- |
-| `get_ga4_traffic_data` | GA4 中来自 AI 的会话与全站流量对比；传 `page_path` 可看单页数据。 |
-| `get_cf_traffic_data` | Cloudflare 记录的 AI 爬虫访问，包括被拦截的爬虫。 |
+| `get_traffic_data --source ga4` | GA4 中来自 AI 的会话与全站流量对比；传 `page_path` 可看单页数据。 |
+| `get_traffic_data --source gsc` | Google Search Console 的点击、曝光和排名，包括 AI 概览和 AI 模式。 |
+| `get_traffic_data --source cloudflare` | Cloudflare 记录的 AI 爬虫访问，包括被拦截的爬虫。 |
 
 ```sh
-geoly call get_ga4_traffic_data --time_range 30d
+geoly call get_traffic_data --source ga4 --time_range 30d
 ```
 
 两者都需要先在 GEOly 里连接对应的集成；`get_brand_context` 会显示哪些已就绪。
