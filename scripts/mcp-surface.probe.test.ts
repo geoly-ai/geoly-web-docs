@@ -5,8 +5,8 @@
  * transport, so no database or network is touched:
  *
  *   1. copy this file to geoly-app `src/__tests__/_probe/mcp-surface.probe.test.ts`
- *      (check out the branch that is deployed — today `pre-release`);
- *   2. SURFACE_OUT=<path to this repo>/scripts/mcp-surface.json \
+ *      (check out the branch that is deployed — `main`);
+ *   2. GSC_INTEGRATION_ENABLED=true SURFACE_OUT=<path to this repo>/scripts/mcp-surface.json \
  *        npx vitest run src/__tests__/_probe/mcp-surface.probe.test.ts
  *   3. delete the copied file, then run `node scripts/gen-mcp-tools.mjs` here.
  *
@@ -28,6 +28,8 @@ const BASE = {
   userId: 'user_1',
   accessibleOrgIds: ['org_1'],
   authTrack: 'oauth',
+  // Search Console is open to every customer: export `get_traffic_data` with `source=gsc`
+  gscEnabled: true,
 };
 const ALL_WRITE = Object.fromEntries(
   [
