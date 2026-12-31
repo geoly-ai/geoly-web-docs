@@ -1,0 +1,81 @@
+---
+title: "URLs"
+description: "See every page AI reads for your Prompts, check whether AI retrieved a specific page, and find the Prompts and answers behind it."
+---
+
+**Sources → URLs** lists every page AI read when it answered your Prompts. Use it to:
+
+- check whether AI has read a page you just published or updated;
+- see which of your pages AI relies on, so you keep them accurate;
+- find the third-party articles AI reads most often in your category;
+- open a page and see which Prompts lead AI to it.
+
+The main number is **Retrievals**: the number of chats that used the page as a source. A page that was read isn't always cited in the answer. [Sources overview](/sources/overview) explains the difference and every metric.
+
+{/* SCREENSHOT: English interface, Sources → URLs, full page with the trend, URL movers, and the first rows of the table. Use fictional or masked brand names. */}
+
+## What the page shows
+
+- **Overview:** a trend with up to five pages, starting with the most retrieved. Switch between **Retrievals** and **Used as source**, and between day, week, and month. Click a name below the chart to change the lines.
+- **URL movers:** the **Top**, **New**, **Trending**, and **Losing** pages. **New** means this project had never retrieved the page before the period.
+- **URLs:** the table with every page. Each row shows the title and the address. If GEOly has no title, you see only the address. Tracking parameters such as `utm_source` aren't shown.
+
+The table works like the one on [Domains](/sources/domains#the-domains-table): sorting, **Columns**, **Change display**, and export of up to 5,000 rows. These parts are different:
+
+- **Domain type** tells you whether the page belongs to **You**, a **Competitor**, or **Other**. You can filter by it in **All filters** on the table.
+- **Citation position** is the average place where the page is first cited in an answer. It exists for ChatGPT only. A page shows a dash if another platform also read it, or if no answer cited it. If no page has a position, the column is hidden. Filter to ChatGPT only to see it for more pages.
+- **In-text citation share** is the page's part of all pages in the table. It is recalculated when you search or filter.
+- You can't sort by address, and your own pages aren't pinned on top. Filter by **You** to see only yours.
+
+Columns about citations may be hidden until every answer in your selection has been counted. See [Why some columns are missing](/sources/overview#why-some-columns-are-missing).
+
+## Search for a page
+
+Search looks at addresses. How much it covers depends on what you type:
+
+| You type | Example | What GEOly searches |
+| --- | --- | --- |
+| A full URL | `https://www.acme.com/blog/solar-inspection` | Exactly that page, among all retrieved URLs |
+| A domain | `acme.com` | All retrieved URLs on that domain |
+| Part of a path | `/blog/` or `solar-inspection` | Only the 3,000 most retrieved URLs in your selection |
+
+**To check one page, paste its full URL.** It doesn't matter whether you include `https://`, `www.`, a slash at the end, or tracking parameters. Capital letters in the path do matter.
+
+If AI didn't retrieve that exact page in the period, GEOly shows URLs that contain what you typed, and says so above the table. If there are none, try 30 days or fewer filters.
+
+**What search can't do:**
+
+- It doesn't search page titles or the text on a page.
+- It doesn't find every match for part of a path. In a large project, a page outside the 3,000 most retrieved may exist without showing up. A note above the table tells you when this limit applies. Paste the full URL instead.
+- It only covers the period and filters you selected. No result doesn't mean AI has never read the page.
+
+## Open a URL
+
+Click a row to open the page's details. Your time range and filters come with you. You get the same details when you open a page from a [domain](/sources/domains#open-a-domain).
+
+**At the top**, you see the title, the address, and when AI first and last retrieved the page in this project. These two dates cover the project's whole history, not only the selected period. Of your filters, only the platform filter changes them.
+
+**View page content** opens the text GEOly saved from the page, so you can see what the page says without leaving GEOly. It appears only if GEOly has saved the page and your answers have cited it at least once. The saved text can be older than the live page.
+
+**The key numbers** show changes from the previous period: **Retrievals**, **Retrieved**, and **No. of prompts**, the number of Prompts whose chats used this page. **Cited chat share**, **Citations per retrieval**, and **Citation position** appear when they are available for this page.
+
+**Two charts** show retrievals over time and by platform, each next to the previous period. Use the second one to see, for example, that a page is read in ChatGPT but not in Google AI Mode.
+
+**Prompts** lists the Prompts whose chats used the page, most retrievals first. Click one to open it. The table lists up to 500 Prompts. If there are more, search and export cover only those 500, and the page says so.
+
+**All chats** lists every chat that used the page, newest first. Click a chat to read the answer. **All sources** narrows the list to chats that also read a site you pick, which helps you see what AI read alongside your page.
+
+{/* SCREENSHOT: English interface, a URL's detail page with the header, key numbers, and the two charts. Use a fictional or masked page. */}
+
+## What to do with it
+
+- **Your page is read but rarely cited.** Open a few chats under **All chats** and see what the answer used instead. Then put clear facts, numbers, and direct answers on your page.
+- **An important page is never retrieved.** Paste its full URL to confirm. Check that the page answers the question directly and that AI crawlers can open it.
+- **A third-party article is read across many Prompts.** Read it. If it is outdated or leaves you out, contact the publisher.
+- **You updated a page.** Note the date, wait for new answers, and compare the same Prompts and filters again. A change after an update is a signal, not proof that the update caused it.
+
+## Common questions
+
+- **The page has a different number in MCP, the Data API, or the CLI.** Those count citations, not chats that retrieved the page. See [Why other places show different numbers](/sources/overview#why-other-places-show-different-numbers).
+- **It says "This project has never retrieved this URL".** The link may come from another project, or the platforms you selected never retrieved the page.
+- **Someone sent me an old link to a source page.** Old links open the matching new page. The numbers differ from before, because the old page counted citations.

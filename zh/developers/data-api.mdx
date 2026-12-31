@@ -4,7 +4,7 @@ sidebarTitle: "概览"
 description: "通过绑定项目的 API key 访问版本化 REST 资源，读取监控数据、增量同步已完成回答，以及创建和触发提示词。"
 ---
 
-Data API 通过 HTTP 提供监控资源与固定结构的报表，复用产品中的鉴权和指标口径，不经过托管 Agent 推理。所有端点都免费：它提供的是你自己项目的数据，不消耗额度。
+Data API 通过 HTTP 提供监控资源与固定结构的报表，复用产品中的鉴权和指标口径，不经过托管 Agent 推理。所有端点都免费：它提供的是你自己项目的数据，不消耗额度。只有引用来源报表和页面算法不同：它数的是引用次数，后台[**信源**](/zh/sources/overview)页数的是读到的对话数，两边不是同一个数。
 
 ## 鉴权与规格
 
@@ -37,7 +37,7 @@ curl --fail-with-body https://app.geoly.ai/api/v1/brand \
 | [`POST /api/v1/reports/overview`](/zh/api-reference/reports/overview) | 品牌可见度概览 |
 | [`POST /api/v1/reports/analytics`](/zh/api-reference/reports/analytics) | 逐日指标 |
 | [`POST /api/v1/reports/brand-board`](/zh/api-reference/reports/brand-board) | 品牌榜 |
-| [`POST /api/v1/reports/citations`](/zh/api-reference/reports/citations) | 引用来源榜 |
+| [`POST /api/v1/reports/citations`](/zh/api-reference/reports/citations) | 被引用最多的域名，按引用次数算（和“信源”页上“读到的对话数”不是同一个数） |
 | [`POST /api/v1/reports/prompts`](/zh/api-reference/reports/prompts) | 提示词表现表 |
 | [`POST /api/v1/reports/prompt-overview`](/zh/api-reference/reports/prompt-overview) | 单道提示词的窗口概览 |
 

@@ -3,7 +3,7 @@ title: "Prompts"
 description: "GEOly ships native MCP prompts: ready-to-run reports exposed as slash commands in your AI tool. Each one runs a fixed sequence of tool calls and formats the result for you."
 ---
 
-A prompt is a finished analysis behind one command. Pick it, name a project, and your assistant runs the tool calls in a fixed order, applies the same metric definitions as the app, and returns a formatted report. You can keep asking follow-up questions in the same conversation.
+A prompt is a finished analysis behind one command. Pick it, name a project, and your assistant runs the tool calls in a fixed order and returns a formatted report. Domain numbers in these reports are citation counts; the [Sources](/sources/overview) pages in the app count chats that retrieved a source. You can keep asking follow-up questions in the same conversation.
 
 ## How to invoke a prompt
 
@@ -83,7 +83,7 @@ Calls `get_brand_context`, `get_platform_matrix`, and `get_citation_overview`.
 
 ### geoly\_source\_gap\_audit
 
-**Citation Source Audit.** How your own domains perform as cited sources, which domains AI cites instead, and the content gaps where competitors are cited and you are not.
+**Citation Source Audit.** How your own domains perform as cited sources, which domains AI cites instead, and the content gaps: domains whose citing answers mention a competitor and never mention you.
 
 | Argument | Required | Description |
 | - | - | - |

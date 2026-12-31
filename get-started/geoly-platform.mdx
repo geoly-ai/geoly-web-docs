@@ -21,7 +21,7 @@ If you are new to GEOly, use this order:
 1. **Explore** public data to understand a category, Topic, brand, product, or source.
 2. **Create Prompts** that represent the questions your customers may ask an AI platform.
 3. **Wait for completed records**, then review your brand's results in **Overview** and **AI Answers**.
-4. **Open AI Answers and Citations first**, then use Perception, Fanouts, or Shopping when those screens are available and you need more context.
+4. **Open AI Answers and Sources first**, then use Perception, Fanouts, or Shopping when those screens are available and you need more context.
 5. **Record the next action** and repeat the same check after you make a change.
 
 The exact screens, filters, platforms, and actions available to you depend on your organization and account access.
@@ -35,7 +35,7 @@ Two terms used in this guide:
 
 GEOly's L6 product direction uses the results of one optimization round to improve the next. You can run that loop with the following workflow.
 
-1. **Discover.** Find a gap in **AI Answers**, **Citations**, or **Shopping**. Save the buyer question, market, affected page, and supporting evidence.
+1. **Discover.** Find a gap in **AI Answers**, **Sources**, or **Shopping**. Save the buyer question, market, affected page, and supporting evidence.
 2. **Measure.** Fix the Prompt set, market, engines, and date range. Record how often the brand or product is recommended and which pages are cited.
 3. **Act.** Open [Actions](/actions/overview) to capture the proposed change, owner, and evidence. Use **Work with Agent** to prepare a change with an authorized connector, then review the change before publication. Record the version and go-live date.
 4. **Prove.** Run the same Prompts again. Compare GEOly's sampled recommendations and citations with [connected GA4](/integrations/google-analytics-help-docs) sessions and key events and authorized Google Search Console (GSC) impressions and clicks. Match the date, page, and country where you can. Use a control group or staged rollout to assess incremental impact.
@@ -55,7 +55,7 @@ The icon rail on the far left switches between spaces: **Workspace** (your brand
 | Research a market, category, Topic, or product | **Explore** in the icon rail | What appears in GEOly's public dataset |
 | See how your brand appears in monitored AI answers | **Home → Overview** | Visibility and mention signals for your selected scope |
 | Read the actual AI answers | **Results → AI Answers** | What the AI said, which brands it mentioned, and which sources it used |
-| Check which pages AI used | **Sources → Citations** | Which domains and pages appeared in the monitored answers |
+| Check which sites and pages AI used | **Sources → Domains** or **Sources → URLs** | Which websites and pages AI retrieved for your monitored answers |
 | Add or manage questions | **Prompts → All prompts** | Which questions GEOly will run for your brand |
 | Compare brands within a Topic | Open a Topic from **Explore** | The competitive signals available for that Topic |
 | Connect an MCP client or manage access | **Settings**, for example **Settings → Developers → MCP** | Available integrations and settings |
@@ -152,20 +152,22 @@ Start with the original response instead of relying only on a score. Ask:
 
 AI responses can change between runs. Treat each record as an observation within a particular Prompt, platform, date, country, and language scope.
 
-## 5. Check citations and sources
+## 5. Check your sources
 
-A **citation** is a page or domain that appeared as a source in an AI answer. Open **Sources → Citations** to see which pages were used in your monitored answers.
+A **source** is a page or site AI retrieved for an answer. The answer may or may not cite it. In the Workspace sidebar, open **Sources → Domains** to see which websites AI retrieved for your Prompts, or **Sources → URLs** to see the individual pages. The main number, **Retrievals**, is the number of chats (completed answers) that used the site or page as a source.
 
-Use this view to ask:
+Use these pages to ask:
 
-- Are your own pages being cited?
-- Which third-party sources appear most often?
-- Which topics cite competitors instead?
-- Is the cited page accurate, current, and useful?
+- Does AI retrieve your own pages?
+- Which third-party sites does AI retrieve most often?
+- Which sites does AI retrieve for one topic? Pick it in **All filters → Topics**.
+- Is the page accurate, current, and useful?
 
-![GEOly Sources → Citations with weekly citations for the top domains, domain changes, and source types](/images/app-2026-11/citations.jpg "GEOly Citations")
+{/* SCREENSHOT: English interface, Sources → Domains with the retrievals trend, Domain movers, and Domain types. Replaces citations.jpg. Use fictional or masked brand names. */}
 
-A citation is evidence of what appeared in an answer. It is not proof that the source is endorsed, accurate, receives high traffic, or caused a conversion. Open the original answer and the source page before changing content.
+Click a domain to see its pages and chats. Click a page to see which Prompts' answers retrieved it. See [Sources](/sources/overview).
+
+A source shows what AI read for an answer. It is not proof that the source is endorsed, accurate, receives high traffic, or caused a conversion. Open the original answer and the source page before changing content.
 
 ## 6. Understand Topics and shopping results
 
@@ -201,7 +203,7 @@ To connect an MCP client such as Claude, Cursor, or Codex, open **Settings → D
 Open **Settings** to manage the settings available to your account, such as:
 
 - Your profile and security (**Account**)
-- The brand profile and the brands you track (**Project → Brand profile** and **Project → Brands**)
+- The brand profile and the brands you track (**Project → Brand profile** and **Project → Brands & competitors**)
 - Billing, members, projects, and organization details (**Organization**)
 - API keys and MCP (**Developers**)
 
@@ -216,7 +218,7 @@ Suppose you want to know whether AI recommends your brand for a product category
 3. Wait for completed records.
 4. Review **Home → Overview** to see the summary signal.
 5. Open **Results → AI Answers** to read what the AI actually said.
-6. Open **Sources → Citations** to see which pages supported the answer.
+6. Open **Sources → URLs** to see which pages AI retrieved for the answers.
 7. Improve the relevant content, then rerun the same Prompt and compare the same scope.
 
 This workflow helps you move from “What happened?” to “Why might it have happened?” and then to “What should we check next?”

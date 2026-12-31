@@ -3,7 +3,7 @@ title: "Use cases"
 description: "Example questions and workflows for the GEOly MCP server, grouped by what you want to find out."
 ---
 
-Ask in plain language. Your assistant picks the tools, reads the data, and answers with the same numbers the app shows. The tools named under each example are what the assistant usually calls; you never need to name them.
+Ask in plain language. Your assistant picks the tools, reads your GEOly data, and answers. Source numbers are counted differently from the Sources pages in the app; see [Citation and source analysis](#3-citation-and-source-analysis). The tools named under each example are what the assistant usually calls; you never need to name them.
 
 ## Example workflows
 
@@ -23,7 +23,7 @@ A ranked board of your tracked brands, plus a brand × platform matrix that show
 
 > *"Which domains does AI cite most for our prompts, and how often is our own site among them?"*
 
-The cited domains and URLs with how often each appears, which ones are your own site or a competitor's, and the links AI writes directly into its answers. Uses `get_citation_overview`, then `get_domain_detail` or `get_url_detail` to drill in.
+The cited domains and URLs with how many times each was cited, which ones are your own site or a competitor's, and the links AI writes directly into its answers. These are citation counts. The [Sources](/sources/overview) pages in the app show how many chats retrieved each source, so the numbers differ. Uses `get_citation_overview`, then `get_domain_detail` or `get_url_detail` to drill in.
 
 ### 4. Blind-spot prompts
 
@@ -54,7 +54,7 @@ A day-by-day series per platform with window totals and the change against the p
 ### Sources and citations
 
 - *"Which of our pages get cited most, and on which prompts?"*
-- *"Which third-party sites cite our competitors but not us?"*
+- *"Which sites does AI cite when it mentions our competitors but not us?"*
 - *"Which links does ChatGPT put directly into its answers for our prompts?"*
 
 ### AI answers

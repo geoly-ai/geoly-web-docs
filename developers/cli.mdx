@@ -262,9 +262,9 @@ Tools are grouped below by the question they answer. The complete, current list 
 
 | Tool | Answers |
 | --- | --- |
-| `get_brand_overview` | The Performance page KPIs: visibility, mention rate, share of voice, best and worst platform, per-platform stats. |
+| `get_brand_overview` | The Overview page KPIs: visibility, mention rate, share of voice, best and worst platform, per-platform stats. |
 | `get_daily_trend` | Day-by-day visibility, mention rate and citation rate per platform, per topic, or in total — read from the derived layer, with `totals` for the whole window and `compare_previous` for period-over-period. |
-| `get_brand_board` | Your brand against confirmed competitors, like the Performance brand board, with an optional trend. |
+| `get_brand_board` | Your brand against confirmed competitors, like the brand board on the Overview page, with an optional trend. |
 
 ```sh
 geoly call get_daily_trend --start_date 2026-09-01 --end_date 2026-09-21 --breakdown platform
@@ -295,6 +295,8 @@ geoly call list_brand_answers --time_range 7d --platform gemini --only_mentioned
 geoly call get_citation_overview --section table --time_range 30d --gap_only --page_size 20
 ```
 
+These tools count citations, and `share` is the domain's part of all citations. The [**Sources**](/sources/overview) pages in the app count chats that retrieved a source and offer 7, 14, or 30 days, so the numbers won't match.
+
 ### Competitors and the brand library
 
 | Tool | Answers |
@@ -311,7 +313,7 @@ geoly call get_competitor_list --status tracked
 
 | Tool | Answers |
 | --- | --- |
-| `get_verdict --view competitors` | Which competitors AI answers prefer over you — the AI Verdict board. |
+| `get_verdict --view competitors` | Which competitors AI answers prefer over you — the board on the Perception page. |
 | `get_verdict --view sources` | Sources cited in answers that judge your brand, with the share of negative judgments. |
 | `list_brand_answers --view mention_samples` | Recent answers that mention you, with the surrounding text. |
 | `get_sentiment_dashboard` | Answer-level sentiment distribution and trend. |
@@ -428,7 +430,7 @@ echo '{"time_range":"7d"}' | geoly call get_brand_overview --input -
 
 Individual flags override the same fields in `--data` / `--input`. A tool parameter that shares its name with a CLI flag (`org`, `profile`, `output`, `timeout`, `yes`…) goes inside `--data`. Paging parameters pass through as each tool defines them (`page` / `page_size` or `limit` / `offset`); when the server marks a partial result (`_truncated`, `hasMore`, `totalPages`), the fields stay in the payload and the CLI adds a hint on stderr.
 
-**Write tools** — `create_prompt`, `create_topic`, `create_competitor`, `archive_prompt`, `update_prompt_tags`, `move_prompts_to_topic`, `trigger_prompt` — appear only when the consent granted Write on that resource for one organization. They run only after a confirmation: `[y/N]` in a terminal or `--yes` in a script; otherwise the result is `write_blocked`. `trigger_prompt` also runs monitoring right away and consumes product monitoring capacity or credits; it is not charged as an MCP data row.
+**Write tools**, such as `create_prompt`, `create_competitor`, `finalize_prompt_suggestions`, and `create_actions`, appear only when the consent granted Write on that resource for one organization. Run `geoly tools --json` to see the ones you have. They run only after a confirmation: `[y/N]` in a terminal or `--yes` in a script; otherwise the result is `write_blocked`. `trigger_prompt` also runs monitoring right away and consumes product monitoring capacity or credits; it is not charged as an MCP data row.
 
 ### Asking the hosted agent
 

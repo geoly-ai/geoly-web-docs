@@ -1,0 +1,98 @@
+---
+title: "Sources: which sites AI reads"
+sidebarTitle: "Overview"
+description: "See which websites and pages AI reads to answer your Prompts, what retrieved and cited mean, and how each number is calculated."
+---
+
+**Sources** shows the websites and pages AI used when it answered your Prompts. Use it to find out:
+
+- whether AI reads your own site, and which pages;
+- which third-party sites AI reads most often;
+- which competitor pages AI reads, so you can see what they cover and you don't;
+- what changed: sites AI just started reading, or reads less than before.
+
+In the Workspace sidebar, open **Sources → Domains** to look at whole websites, or **Sources → URLs** to look at single pages.
+
+{/* SCREENSHOT: English interface, Sources → Domains, full page with the sidebar, the trend chart, Domain movers, and Domain types. Use fictional or masked brand names. */}
+
+## Retrieved and cited are different
+
+A **chat** is one completed AI answer to one of your Prompts.
+
+- **Retrieved** means a page appeared as a source for the answer. AI read it, but the answer may not cite it.
+- **Cited** means the text of the answer cites the page.
+
+For example, you monitor the Prompt "What are the best thermal camera drones for solar panel inspections?" One answer comes back with four pages as sources, from three sites:
+
+| Site | Pages retrieved | Cited in the text |
+| --- | --: | --: |
+| `acme.com` (you) | 2 | 2 times |
+| `drone-reviews.example` | 1 | 1 time |
+| `pilots-forum.example` | 1 | Never |
+
+All three sites were retrieved, and each gets one retrieval from this chat. `acme.com` also gets only one, even though AI read two of its pages. Only the first two sites were cited. AI read the forum page, but the answer doesn't cite it.
+
+A source shows what AI read. It doesn't prove that the page is accurate, that AI endorses it, or that it brings you visits.
+
+## How each number is calculated
+
+The examples below use one project with 100 chats in the selected period.
+
+| Metric | What it is | Example |
+| --- | --- | --- |
+| **Retrievals** | Number of chats where at least one page from the site appeared as a source. Each chat counts once. | 40 chats = 40 |
+| **Retrieved** | Retrievals ÷ all chats. Chats without any source count too. | 40 ÷ 100 = 40% |
+| **Cited chat share** | Chats where the answer cites the site ÷ all chats. Each chat counts once. | 20 ÷ 100 = 20% |
+| **In-text citations** | How many times answers cite the site in their text. Every citation counts, even several in one chat. | 30 |
+| **In-text citation share** | The site's in-text citations ÷ in-text citations of all sites in your current filters. | 30 ÷ 600 = 5% |
+| **Retrieval rate** | Different pages of the site read in each chat, added up ÷ all chats. | 60 ÷ 100 = 0.60 |
+| **Citations per retrieval** | In-text citations ÷ Retrievals. | 30 ÷ 40 = 0.75 |
+| **Citation position** | For a single page: its average place when an answer first cites it. Lower is better. ChatGPT only. | (1 + 3) ÷ 2 = #2.0 |
+
+How to read them together:
+
+- **High Retrieved, low Cited chat share:** AI finds the site but rarely uses it in the answer. On your own pages, look for clearer facts that are easier to quote.
+- **Retrieval rate above 1.0:** AI often reads several pages of the same site in one chat.
+- **Citations per retrieval above 1.0:** once AI reads the site, it tends to cite it more than once.
+
+<Note>
+**In-text citation share** adds up to 100% across the sites in your filters. **Retrieved** and **Cited chat share** don't, because one chat can use many sites.
+</Note>
+
+## Why some columns are missing
+
+The columns about citations are **Cited chat share**, **In-text citations**, **In-text citation share**, and **Citations per retrieval**. They appear only when GEOly has counted the in-text citations of every answer in your selection. Until then the whole column stays hidden, so you never see a partial number.
+
+- **Your period starts before counting began.** GEOly doesn't count older answers again. A line above the table gives the date when the columns appear, and may offer **See the last 7 days** if that period is already complete.
+- **Your selection includes a platform GEOly can't count yet**, such as Perplexity or Copilot. Select only other platforms in **All filters → Platforms**.
+- **You only need Cited chat share.** Filter to ChatGPT only. That column is always available there.
+
+Two columns are off by default. Turn them on in **Columns**: **Retrieval rate**, which only the tables of domains and hosts have, and **Citations per retrieval**, which you can add once the in-text citations are counted.
+
+A dash (**—**) means GEOly can't give a number, for example because there is no earlier period to compare with. It never means 0. Hover over it to see why.
+
+## Time range and filters
+
+Choose the last 7, 14, or 30 days. Today is included and still being collected, so its point on the chart can still change. Days follow UTC+8.
+
+Changes compare with the period just before. If your project has enough history, you can choose **vs last month** or **vs last year** in the time menu instead.
+
+**All filters** at the top of the page narrows by tags, branding, platforms, topics, and countries. Also check the **Non-branded / Branded / All prompts** switch at the top right. New projects start on **Non-branded**, so Prompts that name you or a competitor aren't counted until you switch. Existing projects start on **All prompts**.
+
+## Why other places show different numbers
+
+The Sources pages count **chats that retrieved** a site. These places count **citations** instead:
+
+- the **Citation sources** section on **Home → Overview**;
+- **Sources** on a Prompt's detail page;
+- the citation counts in [Actions](/actions/overview);
+- the [GEOly Agent](/agent/overview), [GEOly MCP](/developers/mcp/introduction), the [Data API](/developers/data-api), and the [CLI](/developers/cli).
+
+For example, five answers each cite two pages from the same site. Those places count 10 citations. The Sources pages count 5 retrievals, plus one for every other chat where AI read the site without citing it.
+
+These are two different calculations. The numbers don't match even with the same dates and filters, so don't put them in the same trend. **In-text citations** isn't the same number either: it counts citations in the text of the answer, while those places count the cited sources listed with the answer.
+
+## Next steps
+
+- [Domains](/sources/domains): find the websites AI reads, and what changed.
+- [URLs](/sources/urls): check a single page, and see which Prompts lead AI to it.

@@ -1,6 +1,6 @@
 ---
 title: "MCP 服务器"
-description: "把 Claude、Cursor、Codex 等 MCP 客户端接到你的 GEOly 数据上，用日常语言提问，拿到和后台一致的答案。"
+description: "把 Claude、Cursor、Codex 等 MCP 客户端接到你的 GEOly 数据上，用日常语言提问，答案来自你自己项目的监测数据。"
 ---
 
 在 AI 助手里直接问品牌在 AI 搜索中的表现，答案来自你真实的 GEOly 数据。支持 Claude、Cursor、Codex、VS Code、Windsurf，以及其他支持远程 MCP 的客户端。
@@ -19,6 +19,10 @@ description: "把 Claude、Cursor、Codex 等 MCP 客户端接到你的 GEOly �
 - **研究市场**：用公开行业数据看品类领先者、品牌势头、空白机会、AI 搜索需求和 AI 购物榜。
 - **一键出报告**：7 个内置[斜杠命令](/zh/developers/mcp/prompts)，比如周报、竞品雷达、活动追踪。
 - **管理监控配置**：新建项目、topic、提示词和竞品，给提示词改标签或换 topic、归档提示词，或立即跑一次监控。每次改动前客户端都会先请你确认。
+
+<Note>
+引用类工具数的是**引用次数**：回答引用了某个来源多少次。后台[**信源**](/zh/sources/overview)页数的是**读到的对话数**：有多少条对话读到了它，回答里没引用也算。这是两种算法，数不会相同。
+</Note>
 
 ## 怎么用
 
@@ -69,9 +73,9 @@ description: "把 Claude、Cursor、Codex 等 MCP 客户端接到你的 GEOly �
 
 ## 读写权限
 
-大部分工具只读取数据。会改动配置的有 8 个：`create_brand`（新建项目）、`create_topic`、`create_prompt`、`update_prompt_tags`、`move_prompts_to_topic`、`archive_prompt`、`create_competitor` 和 `trigger_prompt`。
+大部分工具只读取数据。会改动配置的有 16 个，涉及项目、topic、提示词、提示词建议、竞品、行动和监控运行，完整清单见[工具参考](/zh/developers/mcp/tools)里的“写入工具”。
 
-所有写入工具都标记了 `readOnlyHint: false`，会替换已有数据的两个（`update_prompt_tags`、`move_prompts_to_topic`）还标记了 `destructiveHint: true`，客户端会在执行前请你确认。`trigger_prompt` 会真的发起一次监控。
+所有写入工具都标记了 `readOnlyHint: false`；可能替换或删除已有数据的 8 个（例如 `update_prompt_tags`、`move_prompts_to_topic`、`delete_actions`）还标记了 `destructiveHint: true`，客户端会在执行前请你确认。`trigger_prompt` 会真的发起一次监控。
 
 全部工具见[工具参考](/zh/developers/mcp/tools)。
 
@@ -102,7 +106,7 @@ description: "把 Claude、Cursor、Codex 等 MCP 客户端接到你的 GEOly �
 
 ## Agent Skill
 
-MCP 连接决定 AI 助手能访问什么，GEOly Agent Skill 则教它怎么用好：先确认组织和项目、选对工具、按后台的口径解释每个指标。技能不会增加权限或额度。建议和 MCP 一起[安装技能](https://www.geoly.ai/zh/open/skill)。
+MCP 连接决定 AI 助手能访问什么，GEOly Agent Skill 则教它怎么用好：先确认组织和项目、选对工具、讲清每个指标是怎么算的。技能不会增加权限或额度。建议和 MCP 一起[安装技能](https://www.geoly.ai/zh/open/skill)。
 
 ## 支持的客户端
 
