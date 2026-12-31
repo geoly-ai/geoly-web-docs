@@ -259,9 +259,9 @@ Google AI Mode、Google AI Overview），使用 `geoly` 命令行。
 
 | 工具 | 能回答什么 |
 | --- | --- |
-| `get_brand_overview` | Performance 页的核心指标：可见度、提及率、声量份额、表现最好/最差的平台，以及分平台数据。 |
+| `get_brand_overview` | 总览页的核心指标：可见度、提及率、声量份额、表现最好/最差的平台，以及分平台数据。 |
 | `get_daily_trend` | 按平台、按话题或整体的每日可见度、提及率、引用率，读派生层；`totals` 给整窗值，`compare_previous` 做环比。 |
-| `get_brand_board` | 你的品牌与已确认竞品的对比榜，与 Performance 页的品牌榜一致，可附趋势。 |
+| `get_brand_board` | 你的品牌与已确认竞品的对比榜，与总览页的品牌榜一致，可附趋势。 |
 
 ```sh
 geoly call get_daily_trend --start_date 2026-09-01 --end_date 2026-09-21 --breakdown platform
@@ -292,6 +292,8 @@ geoly call list_brand_answers --time_range 7d --platform gemini --only_mentioned
 geoly call get_citation_overview --section table --time_range 30d --gap_only --page_size 20
 ```
 
+这几个工具数的是引用次数，`share` 是占全部引用次数的比例。后台[**信源**](/zh/sources/overview)页数的是读到的对话数。这是两种算法，时间选得一样，数也对不上。
+
 ### 竞品与品牌库
 
 | 工具 | 能回答什么 |
@@ -308,7 +310,7 @@ geoly call get_competitor_list --status tracked
 
 | 工具 | 能回答什么 |
 | --- | --- |
-| `get_verdict --view competitors` | AI 在回答里更偏向哪些竞品而不是你——即 AI Verdict 页的对比榜。 |
+| `get_verdict --view competitors` | AI 在回答里更偏向哪些竞品而不是你——即“AI 评价”页的对比榜。 |
 | `get_verdict --view sources` | 评价你品牌的回答引用了哪些信源，以及其中负面评价的占比。 |
 | `list_brand_answers --view mention_samples` | 最近提到你的回答样本及上下文。 |
 | `get_sentiment_dashboard` | 回答级别的情感分布与趋势。 |
@@ -425,7 +427,7 @@ echo '{"time_range":"7d"}' | geoly call get_brand_overview --input -
 
 单独写的参数会覆盖 `--data` / `--input` 里的同名字段。如果工具参数与 CLI 自身的选项同名（`org`、`profile`、`output`、`timeout`、`yes` 等），请放进 `--data`。分页参数按各工具自己的定义透传（`page` / `page_size` 或 `limit` / `offset`）；服务端标记结果不完整时（`_truncated`、`hasMore`、`totalPages`），这些字段会保留在结果中，CLI 还会在 stderr 上提示。
 
-**写入工具**——`create_prompt`、`create_topic`、`create_competitor`、`archive_prompt`、`update_prompt_tags`、`move_prompts_to_topic`、`trigger_prompt`——只有在授权时为单个组织勾选了对应资源的写入权限才会出现。每次执行都需要确认：终端里回答 `[y/N]`，或在脚本里加 `--yes`，否则返回 `write_blocked`。`trigger_prompt` 还会立即执行一次监测并消耗产品监测额度；它不按 MCP 数据行单独计费，但仍受套餐和监测配额限制。
+**写入工具**（例如 `create_prompt`、`create_competitor`、`finalize_prompt_suggestions`、`create_actions`）只有在授权时为单个组织勾选了对应资源的写入权限才会出现。运行 `geoly tools --json` 可以看到你能用的。每次执行都需要确认：终端里回答 `[y/N]`，或在脚本里加 `--yes`，否则返回 `write_blocked`。`trigger_prompt` 还会立即执行一次监测并消耗产品监测额度；它不按 MCP 数据行单独计费，但仍受套餐和监测配额限制。
 
 ### 交给托管 Agent
 

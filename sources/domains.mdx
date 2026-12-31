@@ -1,0 +1,104 @@
+---
+title: "Domains"
+description: "See which websites AI reads for your Prompts, which ones are new, rising, or falling, and which pages and answers are behind each site."
+---
+
+**Sources → Domains** lists every website AI read when it answered your Prompts. Use it to:
+
+- see how often AI reads your site compared with competitors and third-party sites;
+- spot sites AI just started reading, which may be worth a pitch, a listing, or a correction;
+- notice early when AI reads one of your sites less often;
+- open a site and read the exact answers that used it.
+
+The main number is **Retrievals**: the number of chats where at least one page from the site appeared as a source. [Sources overview](/sources/overview) explains every metric and how retrieved differs from cited.
+
+## Start with these three checks
+
+1. Choose 7, 14, or 30 days, then pick a platform or topic in **All filters** if you only care about one.
+2. In the **Domains** table, compare your own domains at the top with the sites below them.
+3. Open **New** and **Trending** under **Domain movers**, and click a site you don't recognize.
+
+## Overview: the trend
+
+The chart shows how often AI retrieved each site over time. It starts with the five most retrieved sites, not counting your own.
+
+- **Choose the metric.** **Retrievals** is the number of chats. **Used as source** is the share of all chats, the same calculation as **Retrieved** in the table.
+- **Choose the step.** Switch between **Day**, **Week**, and **Month**.
+- **Change the lines.** Click a name below the chart to open a list of the most retrieved sites (up to 50), then select or clear them. You can show up to five, plus **You (total)** for all your domains together.
+- **Read the dashed part as unfinished.** It includes today, which is still being collected.
+- **Export the chart.** Open the **More** menu and choose **Export as CSV**.
+
+## Domain movers
+
+Four tabs rank sites by Retrievals:
+
+| Tab | What it lists |
+| --- | --- |
+| **Top** | Sites with the most retrievals in the period. |
+| **New** | Sites this project had never retrieved before the period. |
+| **Trending** | Sites with the largest increase in retrievals. |
+| **Losing** | Sites with the largest decrease in retrievals. |
+
+The card shows the first eight. Click **Expand** to see up to 50. Trending and Losing rank by the difference in chats, not by percentage, so large sites tend to come first.
+
+{/* SCREENSHOT: English interface, Domain movers with the New tab selected, next to the Domain types card. Use fictional or masked brand names. */}
+
+## Domain types
+
+This card groups what AI read into three types:
+
+- **You:** the domains in your project settings.
+- **Competitor:** the domains of the competitors you track.
+- **Other:** everything else.
+
+Click a type to show only that type in the table below.
+
+The card counts pages, not chats: each page counts once per chat. If one chat used three pages of a site, that is 3 here but 1 in **Retrievals**. The totals are not meant to match.
+
+If a competitor's site shows up as **Other**, check its website in **Settings → Project → Brands & competitors**.
+
+## The Domains table
+
+One row is one website. Click a row to open it.
+
+- **Your domains on top.** Up to five of your own domains stay above the list, each with its real rank. To list them in their normal place, turn off **Pin your domains on top** in **Columns**.
+- **Search** by any part of a domain.
+- **Filter by type** in **All filters** on the table. This only chooses which rows you see, and recalculates **In-text citation share** for those rows. **All filters** at the top of the page is separate: it changes which chats are counted, so every number can change.
+- **Sort.** Click **Domain** or **In-text citation share** to switch direction. Click another number to sort it high to low, low to high, or by **Positive trend** or **Negative trend**.
+- **Columns.** Add **Platforms**, **Retrieval rate**, or **Citations per retrieval**, hide what you don't need, and drag to reorder. **Reset columns** brings back the defaults. Your choice is saved in this browser, for this project.
+- **Change display.** Show changes as **Numbers**, **Arrows only**, or **None**. For percentages, the change is in percentage points. For counts, it is the difference between the two periods.
+
+Columns about citations may be hidden until every answer in your selection has been counted. See [Why some columns are missing](/sources/overview#why-some-columns-are-missing).
+
+### Export
+
+**Export table** saves CSV, Excel, or JSON with your current search, type filter, and sorting. A file holds up to 5,000 rows. If there are more, the last row says so. Narrow the filters to export the rest.
+
+## Hosts and shared platforms
+
+The **Domains** tab combines subdomains: `blog.acme.com` and `shop.acme.com` are both part of `acme.com`. The **Hosts** tab lists them separately, so you can see whether AI reads your blog, your help center, or your store. `www.acme.com` and `acme.com` are always one row.
+
+Many separate stores and sites live on a shared platform, such as `your-store.myshopify.com`. The Domains tab combines them into one row for the platform. Your own store and the stores of competitors you track are the exception: each keeps its own row. Use **Hosts** to see the others one by one.
+
+## Open a domain
+
+Click a site in the table or under **Domain movers**. Your time range and filters come with you.
+
+**The numbers at the top** are the same as the site's row in the table: type, Retrievals, Retrieved, and Retrieval rate, plus **Cited chat share** and **Citations per retrieval** once they are available for this site. They have no change next to them. Look for changes in the table.
+
+**The URLs tab** shows which pages AI reads on this site: a trend, **URL movers**, and a table. Search looks at the address only, not the page title. **In-text citation share** here is each page's part of this domain, not of all sites.
+
+**The Chats tab** lists every chat that used the site, newest first. Without filters, the total equals **Retrievals**.
+
+- Click a chat to read the full answer.
+- **Sources** in this table lists all the sites AI retrieved for that answer. The answer may not cite all of them.
+- Filter by the brands an answer mentions, or by feature: shopping, map, or web search. **No brand mentioned** finds answers that mention neither you nor any competitor you track.
+- You can export up to 5,000 chats.
+
+{/* SCREENSHOT: English interface, a domain's detail page on the URLs tab, showing the numbers at the top and the trend. Use a fictional or masked domain. */}
+
+## Common questions
+
+- **The URLs don't add up to the domain's Retrievals.** One chat can read several pages, and some answers name only the site without a specific page. Those chats count for the domain but not for any URL.
+- **A site shows different numbers in the Agent, MCP, or on Overview.** Those count citations, not chats. See [Why other places show different numbers](/sources/overview#why-other-places-show-different-numbers).
+- **There is no change, only a dash.** There is no earlier data to compare with, or its citations weren't fully counted.

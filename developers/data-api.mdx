@@ -4,7 +4,7 @@ sidebarTitle: "Overview"
 description: "Read monitoring data, synchronize completed answers, and create or run prompts through versioned REST resources with project-bound API keys."
 ---
 
-The Data API exposes monitoring resources and typed reports over HTTP. It shares GEOly's authorization and metric definitions with the product, and every endpoint is free: it serves your own project's data, which uses no credits. No hosted agent runs between your request and the data.
+The Data API exposes monitoring resources and typed reports over HTTP. It shares GEOly's authorization and metric definitions with the product, and every endpoint is free: it serves your own project's data, which uses no credits. No hosted agent runs between your request and the data. The citations report is an exception to the shared definitions. It counts citations, while the [**Sources**](/sources/overview) pages in the app count chats that retrieved a source, so the two numbers differ.
 
 ## Authentication and specification
 
@@ -37,7 +37,7 @@ The public [OpenAPI 3.1 specification](https://app.geoly.ai/openapi/data-api-v1.
 | [`POST /api/v1/reports/overview`](/api-reference/reports/overview) | Brand visibility overview |
 | [`POST /api/v1/reports/analytics`](/api-reference/reports/analytics) | Daily metrics |
 | [`POST /api/v1/reports/brand-board`](/api-reference/reports/brand-board) | Brand leaderboard |
-| [`POST /api/v1/reports/citations`](/api-reference/reports/citations) | Citation source board |
+| [`POST /api/v1/reports/citations`](/api-reference/reports/citations) | Most-cited domains, counted in citations (not the retrievals shown on the Sources pages) |
 | [`POST /api/v1/reports/prompts`](/api-reference/reports/prompts) | Prompt performance table |
 | [`POST /api/v1/reports/prompt-overview`](/api-reference/reports/prompt-overview) | One prompt's window overview |
 

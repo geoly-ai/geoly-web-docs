@@ -1,6 +1,6 @@
 ---
 title: "MCP Server"
-description: "Connect Claude, Cursor, Codex, and other MCP clients to your GEOly data. Ask in plain language and get answers from the same data the app shows."
+description: "Connect Claude, Cursor, Codex, and other MCP clients to your GEOly data. Ask in plain language and get answers from your own monitoring data."
 ---
 
 Ask your AI assistant about your brand's visibility in AI search and get answers from your actual GEOly data. It works with Claude, Cursor, Codex, VS Code, Windsurf, and any other client that supports remote MCP.
@@ -19,6 +19,10 @@ Ask your AI assistant about your brand's visibility in AI search and get answers
 - **Research a market** with public industry data: category leaders, brand momentum, white space, AI search demand, and AI shopping boards.
 - **Run ready-made reports** with seven built-in [prompts](/developers/mcp/prompts), such as the weekly pulse, competitor radar, and campaign tracker.
 - **Manage your setup**: create projects, topics, prompts, and competitors, retag or move prompts, archive prompts, or start a monitoring run. Your client asks you to confirm before every change.
+
+<Note>
+The citation tools count **citations**: how many times answers cite a source. The [**Sources**](/sources/overview) pages in the app count **chats that retrieved** a source, whether or not the answer cites it. These are two different measures, so don't expect the same number.
+</Note>
 
 ## How it works
 
@@ -69,9 +73,9 @@ Older read-only `geom_` tokens keep working for existing setups. New connections
 
 ## Read and write access
 
-Most tools only read data. Eight tools change your setup: `create_brand` (creates a project), `create_topic`, `create_prompt`, `update_prompt_tags`, `move_prompts_to_topic`, `archive_prompt`, `create_competitor`, and `trigger_prompt`.
+Most tools only read data. 16 tools change your setup: projects, topics, prompts, prompt suggestions, competitors, actions, and monitoring runs. The [tools reference](/developers/mcp/tools) lists them under **Write tools**.
 
-Every write tool is flagged `readOnlyHint: false`, and the two that replace existing data (`update_prompt_tags`, `move_prompts_to_topic`) are also flagged `destructiveHint: true`, so your client asks you to confirm before the call runs. `trigger_prompt` starts a real monitoring run.
+Every write tool is flagged `readOnlyHint: false`. The eight that can replace or remove existing data, such as `update_prompt_tags`, `move_prompts_to_topic`, and `delete_actions`, are also flagged `destructiveHint: true`, so your client asks you to confirm before the call runs. `trigger_prompt` starts a real monitoring run.
 
 See the [tools reference](/developers/mcp/tools) for every tool.
 
@@ -102,7 +106,7 @@ Industry data credits are separate from AI Credits, which pay for AI features in
 
 ## The Agent Skill
 
-The MCP connection decides what your assistant can reach. The GEOly Agent Skill teaches it how to use that well: find the organization and project first, pick the right tool, and explain each metric the way the app defines it. The skill doesn't add access or credits. [Install it](https://www.geoly.ai/open/skill) alongside the MCP connection.
+The MCP connection decides what your assistant can reach. The GEOly Agent Skill teaches it how to use that well: find the organization and project first, pick the right tool, and explain what each metric means. The skill doesn't add access or credits. [Install it](https://www.geoly.ai/open/skill) alongside the MCP connection.
 
 ## Supported clients
 

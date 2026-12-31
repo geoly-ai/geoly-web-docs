@@ -44,6 +44,15 @@
                 ]
               },
               {
+                "group": "Sources",
+                "icon": "link",
+                "pages": [
+                  "sources/overview",
+                  "sources/domains",
+                  "sources/urls"
+                ]
+              },
+              {
                 "group": "Insights",
                 "icon": "lightbulb",
                 "pages": [
@@ -233,6 +242,15 @@
                   "zh/analytics/geoly-prompts",
                   "zh/analytics/prompt-volume",
                   "zh/analytics/ai-engine-topic"
+                ]
+              },
+              {
+                "group": "信源",
+                "icon": "link",
+                "pages": [
+                  "zh/sources/overview",
+                  "zh/sources/domains",
+                  "zh/sources/urls"
                 ]
               },
               {
